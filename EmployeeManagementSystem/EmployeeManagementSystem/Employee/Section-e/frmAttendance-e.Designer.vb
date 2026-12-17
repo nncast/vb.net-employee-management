@@ -35,6 +35,7 @@ Partial Class frmAttendance_e
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.txtsearch = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -62,6 +63,7 @@ Partial Class frmAttendance_e
         '
         'lvattendance
         '
+        Me.lvattendance.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvattendance.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvattendance.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3, Me.ColumnHeader4, Me.ColumnHeader5, Me.ColumnHeader6})
         Me.lvattendance.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable
@@ -104,6 +106,7 @@ Partial Class frmAttendance_e
         '
         'ShapeContainer1
         '
+        Me.ShapeContainer1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer1.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer1.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer1.Name = "ShapeContainer1"
@@ -123,6 +126,7 @@ Partial Class frmAttendance_e
         '
         'txtsearch
         '
+        Me.txtsearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtsearch.Location = New System.Drawing.Point(899, 17)
         Me.txtsearch.Name = "txtsearch"
@@ -131,6 +135,7 @@ Partial Class frmAttendance_e
         '
         'Label5
         '
+        Me.Label5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label5.AutoSize = True
         Me.Label5.Location = New System.Drawing.Point(821, 19)
         Me.Label5.Name = "Label5"

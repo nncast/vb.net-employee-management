@@ -47,7 +47,9 @@ Partial Class frmDepartment
         Me.lockdelete = New System.Windows.Forms.PictureBox()
         Me.lockupdate = New System.Windows.Forms.PictureBox()
         Me.locknew = New System.Windows.Forms.PictureBox()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -90,6 +92,7 @@ Partial Class frmDepartment
         '
         'lvdept
         '
+        Me.lvdept.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvdept.BackColor = System.Drawing.Color.White
         Me.lvdept.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvdept.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2})
@@ -116,6 +119,7 @@ Partial Class frmDepartment
         '
         'ShapeContainer2
         '
+        Me.ShapeContainer2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer2.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer2.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer2.Name = "ShapeContainer2"
@@ -257,6 +261,7 @@ Partial Class frmDepartment
         '
         'txtsearch
         '
+        Me.txtsearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtsearch.Location = New System.Drawing.Point(810, 21)
         Me.txtsearch.Name = "txtsearch"
@@ -265,6 +270,7 @@ Partial Class frmDepartment
         '
         'Label4
         '
+        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.Location = New System.Drawing.Point(730, 24)
         Me.Label4.Name = "Label4"

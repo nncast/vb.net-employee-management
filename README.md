@@ -35,6 +35,7 @@ The system supports role-based access for admins and employees, providing a cent
 - Automate attendance for employees on leave
 - Generate and manage payroll
 - View system-wide attendance and employee status
+- Admin and employee dashboards that can be resized and maximised, with the lists taking the extra room
 
 **Employee Functions**
 - Secure login (salted password hashes) and password change

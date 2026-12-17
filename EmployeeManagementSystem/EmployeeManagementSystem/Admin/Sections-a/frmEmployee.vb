@@ -394,4 +394,13 @@
         locksave.Visible = True
     End Sub
 
+
+    ' Window resizing. Holds the window to the size this layout was drawn
+    ' for, and keeps the drawn panels in step with the anchored ones.
+    Private Sub ResponsiveLoad(sender As Object, e As EventArgs) Handles MyBase.Load
+        Responsive.Hold(Me)
+        Responsive.Fill(Me.lvemployee)
+        Responsive.Follow(Me.RectangleShape2, Responsive.Follows.Width Or Responsive.Follows.Height)
+        Responsive.Follow(Me.RectangleShape1, Responsive.Follows.Width)
+    End Sub
 End Class

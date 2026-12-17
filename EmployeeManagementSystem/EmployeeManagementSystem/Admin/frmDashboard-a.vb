@@ -118,4 +118,10 @@
     Private Sub frmDashboard_a_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
         Application.Exit()
     End Sub
+
+    ' Window resizing. Holds the window to the size this layout was drawn
+    ' for, and keeps the drawn panels in step with the anchored ones.
+    Private Sub ResponsiveLoad(sender As Object, e As EventArgs) Handles MyBase.Load
+        Responsive.Hold(Me)
+    End Sub
 End Class
