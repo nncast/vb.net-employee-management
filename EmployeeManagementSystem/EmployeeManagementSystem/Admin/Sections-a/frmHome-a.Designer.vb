@@ -95,9 +95,12 @@ Partial Class frmHome
         Me.Panel12.SuspendLayout()
         Me.Panel13.SuspendLayout()
         Me.Panel14.SuspendLayout()
+        Me.Panel15.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.Panel15.SuspendLayout()
         Me.Panel16.SuspendLayout()
+        Me.Panel19.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel19.SuspendLayout()
+        Me.Panel20.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel20.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -553,6 +556,7 @@ Partial Class frmHome
         '
         'lvrecentactivity
         '
+        Me.lvrecentactivity.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvrecentactivity.BackColor = System.Drawing.Color.White
         Me.lvrecentactivity.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvrecentactivity.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader7, Me.ColumnHeader8, Me.ColumnHeader9, Me.ColumnHeader10, Me.ColumnHeader11, Me.ColumnHeader12, Me.ColumnHeader13})
@@ -612,6 +616,7 @@ Partial Class frmHome
         '
         'ShapeContainer8
         '
+        Me.ShapeContainer8.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer8.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer8.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer8.Name = "ShapeContainer8"

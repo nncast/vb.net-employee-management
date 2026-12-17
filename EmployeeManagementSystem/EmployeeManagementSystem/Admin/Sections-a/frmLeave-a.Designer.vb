@@ -67,6 +67,7 @@ Partial Class frmLeave
         Me.Panel4.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.pnlinput.SuspendLayout()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
         CType(Me.lockreject, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lockapprove, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -300,6 +301,7 @@ Partial Class frmLeave
         '
         'lvleavehistory
         '
+        Me.lvleavehistory.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvleavehistory.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvleavehistory.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3, Me.ColumnHeader4, Me.ColumnHeader5, Me.ColumnHeader11})
         Me.lvleavehistory.FullRowSelect = True
@@ -343,6 +345,7 @@ Partial Class frmLeave
         '
         'ShapeContainer2
         '
+        Me.ShapeContainer2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer2.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer2.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer2.Name = "ShapeContainer2"
@@ -362,6 +365,7 @@ Partial Class frmLeave
         '
         'btnreject
         '
+        Me.btnreject.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnreject.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnreject.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnreject.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -375,6 +379,7 @@ Partial Class frmLeave
         '
         'btnapprove
         '
+        Me.btnapprove.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnapprove.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnapprove.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnapprove.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -406,6 +411,7 @@ Partial Class frmLeave
         '
         'lockreject
         '
+        Me.lockreject.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockreject.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockreject.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.lockreject.Location = New System.Drawing.Point(1021, 366)
@@ -418,6 +424,7 @@ Partial Class frmLeave
         '
         'lockapprove
         '
+        Me.lockapprove.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockapprove.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockapprove.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.lockapprove.Location = New System.Drawing.Point(887, 366)
@@ -430,6 +437,7 @@ Partial Class frmLeave
         '
         'btncancel
         '
+        Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat

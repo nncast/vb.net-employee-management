@@ -74,6 +74,7 @@ Partial Class frmPayroll
         Me.pnlinput.SuspendLayout()
         Me.Panel4.SuspendLayout()
         Me.Panel2.SuspendLayout()
+        Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel3.SuspendLayout()
         CType(Me.locksave, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.lockdelete, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -332,6 +333,7 @@ Partial Class frmPayroll
         '
         'lvpayroll
         '
+        Me.lvpayroll.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvpayroll.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvpayroll.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader5, Me.ColumnHeader6, Me.ColumnHeader7, Me.ColumnHeader8, Me.ColumnHeader9, Me.ColumnHeader10, Me.ColumnHeader11})
         Me.lvpayroll.FullRowSelect = True
@@ -380,6 +382,7 @@ Partial Class frmPayroll
         '
         'ShapeContainer3
         '
+        Me.ShapeContainer3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer3.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer3.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer3.Name = "ShapeContainer3"
@@ -407,6 +410,7 @@ Partial Class frmPayroll
         '
         'btndelete
         '
+        Me.btndelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btndelete.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -420,6 +424,7 @@ Partial Class frmPayroll
         '
         'btncancel
         '
+        Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -433,6 +438,7 @@ Partial Class frmPayroll
         '
         'btnnew
         '
+        Me.btnnew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnnew.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -446,6 +452,7 @@ Partial Class frmPayroll
         '
         'btnsave
         '
+        Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -459,6 +466,7 @@ Partial Class frmPayroll
         '
         'btnupdate
         '
+        Me.btnupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnupdate.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
@@ -482,6 +490,7 @@ Partial Class frmPayroll
         '
         'locksave
         '
+        Me.locksave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.locksave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.locksave.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.locksave.Location = New System.Drawing.Point(1013, 342)
@@ -493,6 +502,7 @@ Partial Class frmPayroll
         '
         'lockdelete
         '
+        Me.lockdelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockdelete.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockdelete.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.lockdelete.Location = New System.Drawing.Point(743, 342)
@@ -505,6 +515,7 @@ Partial Class frmPayroll
         '
         'lockupdate
         '
+        Me.lockupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockupdate.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockupdate.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.lockupdate.Location = New System.Drawing.Point(606, 342)
@@ -517,6 +528,7 @@ Partial Class frmPayroll
         '
         'locknew
         '
+        Me.locknew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.locknew.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.locknew.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
         Me.locknew.Location = New System.Drawing.Point(472, 342)

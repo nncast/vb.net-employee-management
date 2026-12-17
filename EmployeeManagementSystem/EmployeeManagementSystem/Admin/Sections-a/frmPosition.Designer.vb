@@ -50,7 +50,9 @@ Partial Class frmPosition
         Me.lockdelete = New System.Windows.Forms.PictureBox()
         Me.lockupdate = New System.Windows.Forms.PictureBox()
         Me.locknew = New System.Windows.Forms.PictureBox()
+        Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
+        Me.Panel1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -62,6 +64,7 @@ Partial Class frmPosition
         '
         'txtsearch
         '
+        Me.txtsearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtsearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtsearch.Location = New System.Drawing.Point(810, 24)
         Me.txtsearch.Name = "txtsearch"
@@ -101,6 +104,7 @@ Partial Class frmPosition
         '
         'lvposition
         '
+        Me.lvposition.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lvposition.BackColor = System.Drawing.Color.White
         Me.lvposition.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvposition.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3})
@@ -132,6 +136,7 @@ Partial Class frmPosition
         '
         'ShapeContainer2
         '
+        Me.ShapeContainer2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ShapeContainer2.Location = New System.Drawing.Point(0, 0)
         Me.ShapeContainer2.Margin = New System.Windows.Forms.Padding(0)
         Me.ShapeContainer2.Name = "ShapeContainer2"
@@ -293,6 +298,7 @@ Partial Class frmPosition
         '
         'Label4
         '
+        Me.Label4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label4.AutoSize = True
         Me.Label4.Location = New System.Drawing.Point(733, 27)
         Me.Label4.Name = "Label4"
