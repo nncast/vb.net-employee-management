@@ -223,6 +223,27 @@ CREATE TABLE tblpayroll (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
+-- ----------------------------------------------------------------------------
+-- tblactivitylog
+--   The audit trail. Every save, edit and delete that goes through the logic
+--   modules writes one line here, with the employee who was signed in at the
+--   time. Read-only in the app (Admin > Activity log).
+--   employeeid is deliberately NOT a foreign key: deleting an employee must
+--   not erase the record that they were deleted.
+-- ----------------------------------------------------------------------------
+DROP TABLE IF EXISTS tblactivitylog;
+CREATE TABLE tblactivitylog (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  employeeid  INT UNSIGNED NULL,
+  module      VARCHAR(100) NOT NULL,
+  action      VARCHAR(50) NOT NULL,
+  recordid    INT NULL,
+  loggedat    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_activitylog_loggedat (loggedat),
+  KEY idx_activitylog_employee (employeeid)
+) ENGINE=InnoDB;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============================================================================

@@ -1,4 +1,6 @@
-﻿Module GlobalModule
+﻿Imports MySql.Data.MySqlClient
+
+Module GlobalModule
     Public loggedinadminid As Integer = 0
     Public loggedinemployeeid As Integer = 0
 
@@ -62,5 +64,70 @@
     ' Number of accounts with the Admin role, optionally ignoring one employee.
     Public Function AdminCount(Optional exceptEmployeeId As Integer = -1) As Integer
         Return CInt(GetValue("SELECT COUNT(*) FROM tbllogin WHERE role = 'Admin' AND employeeid <> @id", P("@id", exceptEmployeeId)))
+    End Function
+
+    ' Who is making the change. An admin and an employee sign in through the
+    ' same form into different dashboards, so whichever id is set is the one
+    ' acting; 0 means nobody is signed in, which only happens on the login
+    ' screen itself.
+    Public Function CurrentUserID() As Integer
+        If loggedinadminid <> 0 Then Return loggedinadminid
+        Return loggedinemployeeid
+    End Function
+
+    ' Writes one line to the activity trail: who did what, on which screen, to
+    ' which record.
+    '
+    ' Inside a transaction it goes through Execute, so it is rolled back with the
+    ' work it describes and a refused operation leaves no line. Outside one it
+    ' goes through SetQuery. A trail that cannot be written must not take the
+    ' operation down with it, so a failure here is swallowed.
+    Public Sub LogActivity(moduleName As String, action As String, recordId As Integer)
+        If Not EnsureActivityLogTable() Then Return
+
+        Const sql As String = "INSERT INTO tblactivitylog (employeeid, module, action, recordid) VALUES (@e, @m, @a, @r)"
+        Dim args As MySqlParameter() = {P("@e", If(CurrentUserID() = 0, DBNull.Value, CType(CurrentUserID(), Object))),
+                                        P("@m", Truncate(moduleName, 100)), P("@a", Truncate(action, 50)), P("@r", recordId)}
+
+        Try
+            If InTransaction() Then
+                Execute(sql, args)
+            Else
+                SetQuery(sql, args)
+            End If
+        Catch
+            ' A trail nobody can write is not worth failing a payroll run over.
+        End Try
+    End Sub
+
+    Public Function Truncate(text As String, maxLength As Integer) As String
+        If text Is Nothing Then Return ""
+        If text.Length <= maxLength Then Return text
+        Return text.Substring(0, maxLength)
+    End Function
+
+    ' The activity trail arrived in v0.5.0. A database created from an earlier
+    ' script gets the table the first time something is logged. The employee
+    ' reference is left unconstrained on purpose: deleting an employee must not
+    ' erase the record that they were deleted.
+    Private activityLogReady As Boolean = False
+    Public Function EnsureActivityLogTable() As Boolean
+        If activityLogReady Then Return True
+
+        Dim exists As Integer = CInt(GetValue("SELECT COUNT(*) FROM information_schema.tables " &
+                                              "WHERE table_schema = DATABASE() AND table_name = 'tblactivitylog'"))
+        If exists = 0 Then
+            If Not SetQuery("CREATE TABLE tblactivitylog (" &
+                            "id INT AUTO_INCREMENT PRIMARY KEY, " &
+                            "employeeid INT NULL, " &
+                            "module VARCHAR(100) NOT NULL, " &
+                            "action VARCHAR(50) NOT NULL, " &
+                            "recordid INT NULL, " &
+                            "loggedat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP" &
+                            ") ENGINE=InnoDB") Then Return False
+        End If
+
+        activityLogReady = True
+        Return True
     End Function
 End Module

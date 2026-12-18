@@ -172,6 +172,12 @@
     <Compile Include="Admin\Sections-a\frmLeave-a.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Admin\Sections-a\frmActivityLog.Designer.vb">
+      <DependentUpon>frmActivityLog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\frmActivityLog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Admin\Sections-a\frmPayroll.Designer.vb">
       <DependentUpon>frmPayroll.vb</DependentUpon>
     </Compile>
@@ -179,6 +185,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Conn.vb" />
+    <Compile Include="EmployeeLogic.vb" />
+    <Compile Include="LeaveLogic.vb" />
+    <Compile Include="RecordsLogic.vb" />
     <Compile Include="Responsive.vb" />
     <Compile Include="Ui.vb" />
     <Compile Include="Toast.vb" />

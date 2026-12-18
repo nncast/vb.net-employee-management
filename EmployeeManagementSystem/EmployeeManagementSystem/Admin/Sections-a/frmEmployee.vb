@@ -164,74 +164,27 @@
             Exit Sub
         End If
 
-        If CInt(GetValue("SELECT COUNT(*) FROM tbllogin WHERE username = @u AND employeeid <> @id", P("@u", username), P("@id", If(updating, employeeid, -1)))) > 0 Then
-            MsgBox("Username is already in use. Please choose a different username.", MsgBoxStyle.Critical, "Username Error")
-            Exit Sub
-        End If
-
-        Dim role As String = cmbrole.SelectedItem.ToString()
-        If updating AndAlso role <> "Admin" Then
-            If employeeid = loggedinadminid Then
-                MsgBox("You can't remove the Admin role from your own account.", MsgBoxStyle.Critical, "Not Allowed")
-                Exit Sub
-            End If
-            If AdminCount(employeeid) = 0 Then
-                MsgBox("At least one account must keep the Admin role.", MsgBoxStyle.Critical, "Not Allowed")
-                Exit Sub
-            End If
-        End If
-
-        Dim departmentid As Integer = cmbdept.SelectedValue
-        Dim positionid As Integer = cmbposition.SelectedValue
-        Dim dob As String = dtbdob.Value.ToString("yyyy-MM-dd")
-        Dim changedOn As String = Now.ToString("yyyy-MM-dd")
-
+        ' Whether the username is free is EmployeeLogic's to say, so it is not
+        ' asked here as well: two copies of a rule drift apart.
+        Dim details As New EmployeeLogic.EmployeeDetails With {
+            .FirstName = txtfname.Text.Trim(),
+            .LastName = txtlname.Text.Trim(),
+            .Sex = cmbsex.SelectedItem.ToString(),
+            .MaritalStatus = cmbmaritalstatus.SelectedItem.ToString(),
+            .DateOfBirth = dtbdob.Value,
+            .PositionID = CInt(cmbposition.SelectedValue),
+            .DepartmentID = CInt(cmbdept.SelectedValue),
+            .Salary = salary,
+            .Username = username,
+            .Password = password,
+            .Role = cmbrole.SelectedItem.ToString()
+        }
 
         Dim wasAdding As Boolean = adding
         Try
-            BeginTransaction()
-            If adding Then
-                Execute("INSERT INTO tblemployee (firstname, lastname, sex, maritalstatus, dob, positionid, departmentid, salary) VALUES (@f, @l, @sex, @ms, @dob, @pos, @dept, @salary)",
-                        P("@f", txtfname.Text.Trim()), P("@l", txtlname.Text.Trim()), P("@sex", cmbsex.SelectedItem.ToString()), P("@ms", cmbmaritalstatus.SelectedItem.ToString()),
-                        P("@dob", dob), P("@pos", positionid), P("@dept", departmentid), P("@salary", salary))
-                employeeid = GetLastInsertedID()
-
-                Execute("INSERT INTO tbllogin (employeeid, username, password, role) VALUES (@id, @u, @p, @r)",
-                        P("@id", employeeid), P("@u", username), P("@p", HashPassword(password)), P("@r", role))
-
-                Execute("INSERT INTO tblemployeehistory (employeeid, oldpositionid, olddepartmentid, newpositionid, newdepartmentid, datechanged) VALUES (@id, NULL, NULL, @pos, @dept, @d)",
-                        P("@id", employeeid), P("@pos", positionid), P("@dept", departmentid), P("@d", changedOn))
-            Else
-                ' Record a history entry only for a confirmed change of position or department.
-                GetQuery("SELECT positionid, departmentid FROM tblemployee WHERE id = @id", "prev", P("@id", employeeid))
-                If ds.Tables("prev").Rows.Count > 0 Then
-                    Dim oldPosId As Integer = CInt(ds.Tables("prev").Rows(0)("positionid"))
-                    Dim oldDeptId As Integer = CInt(ds.Tables("prev").Rows(0)("departmentid"))
-                    If oldPosId <> positionid Or oldDeptId <> departmentid Then
-                        Execute("INSERT INTO tblemployeehistory (employeeid, oldpositionid, olddepartmentid, newpositionid, newdepartmentid, datechanged) VALUES (@id, @op, @od, @np, @nd, @d)",
-                                P("@id", employeeid), P("@op", oldPosId), P("@od", oldDeptId), P("@np", positionid), P("@nd", departmentid), P("@d", changedOn))
-                    End If
-                End If
-
-                Execute("UPDATE tblemployee SET firstname = @f, lastname = @l, sex = @sex, maritalstatus = @ms, dob = @dob, positionid = @pos, departmentid = @dept, salary = @salary WHERE id = @id",
-                        P("@f", txtfname.Text.Trim()), P("@l", txtlname.Text.Trim()), P("@sex", cmbsex.SelectedItem.ToString()), P("@ms", cmbmaritalstatus.SelectedItem.ToString()),
-                        P("@dob", dob), P("@pos", positionid), P("@dept", departmentid), P("@salary", salary), P("@id", employeeid))
-
-                If hasLogin Then
-                    Execute("UPDATE tbllogin SET username = @u, role = @r WHERE employeeid = @id", P("@u", username), P("@r", role), P("@id", employeeid))
-                    ' A blank password box keeps the current password.
-                    If password <> "" Then
-                        Execute("UPDATE tbllogin SET password = @p WHERE employeeid = @id", P("@p", HashPassword(password)), P("@id", employeeid))
-                    End If
-                Else
-                    Execute("INSERT INTO tbllogin (employeeid, username, password, role) VALUES (@id, @u, @p, @r)",
-                            P("@id", employeeid), P("@u", username), P("@p", HashPassword(password)), P("@r", role))
-                End If
-            End If
-            CommitTransaction()
+            employeeid = EmployeeLogic.SaveEmployee(If(adding, 0, employeeid), details)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not save the employee: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Not Saved")
             Exit Sub
         End Try
 
@@ -257,24 +210,18 @@
             Exit Sub
         End If
 
-        If employeeid = loggedinadminid Then
-            MsgBox("You can't delete your own account while logged in.", MsgBoxStyle.Critical, "Not Allowed")
-            Exit Sub
-        End If
-
-        Dim isAdmin As Boolean = CInt(GetValue("SELECT COUNT(*) FROM tbllogin WHERE employeeid = @id AND role = 'Admin'", P("@id", employeeid))) > 0
-        If isAdmin AndAlso AdminCount(employeeid) = 0 Then
-            MsgBox("This is the last Admin account and can't be deleted.", MsgBoxStyle.Critical, "Not Allowed")
-            Exit Sub
-        End If
-
         If MsgBox("Are you sure you want to delete this employee? Their login, attendance, leave and payroll records will also be deleted.", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
-            If SetQuery("DELETE FROM tblemployee WHERE id = @id", P("@id", employeeid)) Then
-                employeeid = Nothing
-                fill()
-                clearfields()
-                Toast.Notify("Employee deleted successfully!")
-            End If
+            Try
+                EmployeeLogic.DeleteEmployee(employeeid)
+            Catch ex As Exception
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Not Allowed")
+                Exit Sub
+            End Try
+
+            employeeid = Nothing
+            fill()
+            clearfields()
+            Toast.Notify("Employee deleted successfully!")
         End If
     End Sub
 

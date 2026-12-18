@@ -159,31 +159,17 @@
         timeIn = New TimeSpan(timeIn.Hours, timeIn.Minutes, timeIn.Seconds)
         timeOut = New TimeSpan(timeOut.Hours, timeOut.Minutes, timeOut.Seconds)
 
-        ' A time out of 00:00 means the employee hasn't clocked out yet.
-        If hasTimes AndAlso timeOut <> TimeSpan.Zero AndAlso timeOut < timeIn Then
-            MsgBox("Time out can't be earlier than time in.", MsgBoxStyle.Exclamation)
+        Dim wasAdding As Boolean = adding
+        Try
+            RecordsLogic.SaveAttendance(If(adding, 0, attid), empid, attendanceDate, status, timeIn, timeOut)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation)
             Exit Sub
-        End If
+        End Try
 
-        ' One record per employee per day (also enforced by the database).
-        If CInt(GetValue("SELECT COUNT(*) FROM tblattendance WHERE employeeid = @e AND date = @d AND id <> @id",
-                         P("@e", empid), P("@d", attendanceDate.ToString("yyyy-MM-dd")), P("@id", If(updating, attid, -1)))) > 0 Then
-            MsgBox("This employee already has an attendance record for this date!", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        Dim params As MySqlParameter() = {P("@e", empid), P("@d", attendanceDate.ToString("yyyy-MM-dd")), P("@s", status),
-                                          P("@in", timeIn.ToString("hh\:mm\:ss")), P("@out", timeOut.ToString("hh\:mm\:ss")), P("@id", attid)}
-
-        If adding Then
-            If Not SetQuery("INSERT INTO tblattendance (employeeid, date, status, timein, timeout) VALUES (@e, @d, @s, @in, @out)", params) Then Exit Sub
-            adding = False
-            Toast.Notify("Attendance added successfully!")
-        Else
-            If Not SetQuery("UPDATE tblattendance SET employeeid = @e, date = @d, status = @s, timein = @in, timeout = @out WHERE id = @id", params) Then Exit Sub
-            updating = False
-            Toast.Notify("Attendance updated successfully!")
-        End If
+        adding = False
+        updating = False
+        Toast.Notify(If(wasAdding, "Attendance added successfully!", "Attendance updated successfully!"))
 
         attid = Nothing
         fill()
@@ -199,12 +185,17 @@
         End If
 
         If MsgBox("Are you sure you want to delete this attendance record?", MsgBoxStyle.YesNo + MsgBoxStyle.Question) = MsgBoxResult.Yes Then
-            If SetQuery("DELETE FROM tblattendance WHERE id = @id", P("@id", attid)) Then
-                attid = Nothing
-                fill()
-                clearfields()
-                MsgBox("Record deleted.", MsgBoxStyle.Information)
-            End If
+            Try
+                RecordsLogic.DeleteAttendance(attid)
+            Catch ex As Exception
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+                Exit Sub
+            End Try
+
+            attid = Nothing
+            fill()
+            clearfields()
+            MsgBox("Record deleted.", MsgBoxStyle.Information)
         End If
     End Sub
 

@@ -67,20 +67,17 @@
             Exit Sub
         End If
 
-        If CInt(GetValue("SELECT COUNT(*) FROM tbldepartment WHERE deptname = @n AND id <> @id", P("@n", deptname), P("@id", If(updating, deptid, -1)))) > 0 Then
-            MsgBox("A department with this name already exists.", MsgBoxStyle.Critical, "Validation Error")
+        Dim wasAdding As Boolean = adding
+        Try
+            RecordsLogic.SaveDepartment(If(adding, 0, deptid), deptname)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
             Exit Sub
-        End If
+        End Try
 
-        If adding Then
-            If Not SetQuery("INSERT INTO tbldepartment (deptname) VALUES (@n)", P("@n", deptname)) Then Exit Sub
-            adding = False
-            Toast.Notify("Department added successfully!")
-        Else
-            If Not SetQuery("UPDATE tbldepartment SET deptname = @n WHERE id = @id", P("@n", deptname), P("@id", deptid)) Then Exit Sub
-            updating = False
-            Toast.Notify("Department updated successfully!")
-        End If
+        adding = False
+        updating = False
+        Toast.Notify(If(wasAdding, "Department added successfully!", "Department updated successfully!"))
 
         deptid = Nothing
         fill()
@@ -95,21 +92,18 @@
             Exit Sub
         End If
 
-        ' Positions and employees keep their department (the foreign keys refuse the delete).
-        Dim positions As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblposition WHERE departmentid = @id", P("@id", deptid)))
-        Dim employees As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblemployee WHERE departmentid = @id", P("@id", deptid)))
-        If positions > 0 Or employees > 0 Then
-            MsgBox("This department still has " & positions & " position(s) and " & employees & " employee(s). Move or delete them before deleting the department.", MsgBoxStyle.Exclamation, "Department In Use")
-            Exit Sub
-        End If
-
         If MsgBox("Are you sure you want to delete this department?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
-            If SetQuery("DELETE FROM tbldepartment WHERE id = @id", P("@id", deptid)) Then
-                deptid = Nothing
-                fill()
-                clearfields()
-                Toast.Notify("Department deleted successfully!")
-            End If
+            Try
+                RecordsLogic.DeleteDepartment(deptid)
+            Catch ex As Exception
+                MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Department In Use")
+                Exit Sub
+            End Try
+
+            deptid = Nothing
+            fill()
+            clearfields()
+            Toast.Notify("Department deleted successfully!")
         End If
     End Sub
 

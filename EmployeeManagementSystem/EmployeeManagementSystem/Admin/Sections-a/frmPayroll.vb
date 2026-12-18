@@ -94,7 +94,7 @@
         End If
 
         Dim empid As Integer
-        If Not Integer.TryParse(txtempid.Text.Trim(), empid) OrElse CInt(GetValue("SELECT COUNT(*) FROM tblemployee WHERE id = @id", P("@id", empid))) = 0 Then
+        If Not Integer.TryParse(txtempid.Text.Trim(), empid) Then
             MsgBox("Employee ID " & txtempid.Text.Trim() & " was not found. Double-click an employee in the list to select one.", MsgBoxStyle.Exclamation)
             Exit Sub
         End If
@@ -104,24 +104,17 @@
         If Not TryReadAmount(txtallowance, "Allowance", allowance) Then Exit Sub
         If Not TryReadAmount(txttax, "Tax", tax) Then Exit Sub
 
-        Dim netsalary As Decimal = salary + allowance - tax
-        If netsalary < 0 Then
-            MsgBox("Tax can't be more than the salary plus allowance.", MsgBoxStyle.Exclamation)
+        Dim wasAdding As Boolean = adding
+        Try
+            RecordsLogic.SavePayroll(If(adding, 0, selectedPayrollID), empid, dtppaymentdate.Value, salary, allowance, tax)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation)
             Exit Sub
-        End If
-        Dim paydate As String = dtppaymentdate.Value.ToString("yyyy-MM-dd")
+        End Try
 
-        If adding Then
-            If Not SetQuery("INSERT INTO tblpayroll (employeeid, paymentdate, allowance, tax, netsalary) VALUES (@e, @d, @a, @t, @n)",
-                            P("@e", empid), P("@d", paydate), P("@a", allowance), P("@t", tax), P("@n", netsalary)) Then Exit Sub
-            adding = False
-            Toast.Notify("Payroll record added successfully!")
-        Else
-            If Not SetQuery("UPDATE tblpayroll SET employeeid = @e, paymentdate = @d, allowance = @a, tax = @t, netsalary = @n WHERE id = @id",
-                            P("@e", empid), P("@d", paydate), P("@a", allowance), P("@t", tax), P("@n", netsalary), P("@id", selectedPayrollID)) Then Exit Sub
-            updating = False
-            Toast.Notify("Payroll record updated successfully!")
-        End If
+        adding = False
+        updating = False
+        Toast.Notify(If(wasAdding, "Payroll record added successfully!", "Payroll record updated successfully!"))
 
         fill()
         clearFields()
@@ -146,12 +139,17 @@
             Exit Sub
         End If
         If MsgBox("Are you sure you want to delete this record?", MsgBoxStyle.YesNo + MsgBoxStyle.Question) = MsgBoxResult.Yes Then
-            If SetQuery("DELETE FROM tblpayroll WHERE id = @id", P("@id", selectedPayrollID)) Then
-                fill()
-                clearFields()
-                selectedPayrollID = -1
-                MsgBox("Record deleted.", MsgBoxStyle.Information)
-            End If
+            Try
+                RecordsLogic.DeletePayroll(selectedPayrollID)
+            Catch ex As Exception
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
+                Exit Sub
+            End Try
+
+            fill()
+            clearFields()
+            selectedPayrollID = -1
+            MsgBox("Record deleted.", MsgBoxStyle.Information)
         End If
     End Sub
 

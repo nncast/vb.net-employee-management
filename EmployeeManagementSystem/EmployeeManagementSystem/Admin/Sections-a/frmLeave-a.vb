@@ -74,47 +74,13 @@
     Private Sub btnapprove_Click(sender As Object, e As EventArgs) Handles btnapprove.Click
         If selectedRequestId = -1 Then Exit Sub
 
-        Dim dateFrom As Date = dtpdatefrom.Value.Date
-        Dim dateTo As Date = dtpdateto.Value.Date
-        If dateTo < dateFrom Then
-            MsgBox("'To' date can't be earlier than the 'From' date.", MsgBoxStyle.Critical, "Date Error")
-            Exit Sub
-        End If
-
-        Dim marked As Integer = 0
+        Dim marked As Integer
         Try
-            BeginTransaction()
-            If Execute("UPDATE tblleaverequests SET datefrom = @f, dateto = @t, status = 'Approved' WHERE id = @id AND status = 'Pending'",
-                       P("@f", dateFrom.ToString("yyyy-MM-dd")), P("@t", dateTo.ToString("yyyy-MM-dd")), P("@id", selectedRequestId)) = 0 Then
-                RollbackTransaction()
-                MsgBox("This leave request is no longer pending.", MsgBoxStyle.Exclamation, "Status Updated")
-                clearfields()
-                fill()
-                Exit Sub
-            End If
-
-            Dim employeeId As Integer = CInt(GetValue("SELECT employeeid FROM tblleaverequests WHERE id = @id", P("@id", selectedRequestId)))
-
-            ' Mark each day On Leave. An Absent day becomes On Leave; days the employee
-            ' actually worked (Present/Late) or already marked On Leave are left alone.
-            For day As Integer = 0 To CInt(DateDiff(DateInterval.Day, dateFrom, dateTo))
-                Dim attendanceDate As String = dateFrom.AddDays(day).ToString("yyyy-MM-dd")
-                Dim current As Object = GetValue("SELECT status FROM tblattendance WHERE employeeid = @e AND date = @d", P("@e", employeeId), P("@d", attendanceDate))
-
-                If current Is Nothing Then
-                    Execute("INSERT INTO tblattendance (employeeid, date, status, timein, timeout) VALUES (@e, @d, 'On Leave', '00:00:00', '00:00:00')",
-                            P("@e", employeeId), P("@d", attendanceDate))
-                    marked += 1
-                ElseIf current.ToString() = "Absent" Then
-                    Execute("UPDATE tblattendance SET status = 'On Leave', timein = '00:00:00', timeout = '00:00:00' WHERE employeeid = @e AND date = @d",
-                            P("@e", employeeId), P("@d", attendanceDate))
-                    marked += 1
-                End If
-            Next
-            CommitTransaction()
+            marked = LeaveLogic.ApproveLeave(selectedRequestId, dtpdatefrom.Value.Date, dtpdateto.Value.Date)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not approve the leave request: " & ex.Message, MsgBoxStyle.Critical, "Error")
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Approved")
+            clearfields()
+            fill()
             Exit Sub
         End Try
 
@@ -126,11 +92,16 @@
     Private Sub btnreject_Click(sender As Object, e As EventArgs) Handles btnreject.Click
         If selectedRequestId = -1 Then Exit Sub
 
-        If SetQuery("UPDATE tblleaverequests SET status = 'Rejected' WHERE id = @id AND status = 'Pending'", P("@id", selectedRequestId)) Then
+        Try
+            LeaveLogic.RejectLeave(selectedRequestId)
             MsgBox("Leave request rejected.", MsgBoxStyle.Information, "Status Updated")
             clearfields()
             fill()
-        End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Rejected")
+            clearfields()
+            fill()
+        End Try
     End Sub
 
     Public Sub clearfields()

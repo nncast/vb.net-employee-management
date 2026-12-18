@@ -88,29 +88,17 @@
         Dim departmentId As Integer = cmbdept.SelectedValue
         Dim excludeId As Integer = If(updating, positionid, -1)
 
-        If CInt(GetValue("SELECT COUNT(*) FROM tblposition WHERE positiontitle = @t AND departmentid = @d AND id <> @id", P("@t", positionTitle), P("@d", departmentId), P("@id", excludeId))) > 0 Then
-            MsgBox("This department already has a position with that title.", MsgBoxStyle.Exclamation, "Validation")
+        Dim wasAdding As Boolean = adding
+        Try
+            RecordsLogic.SavePosition(If(adding, 0, positionid), positionTitle, departmentId)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Validation")
             Exit Sub
-        End If
+        End Try
 
-        If updating Then
-            ' Employees store the position's department too; moving it would leave them mismatched.
-            Dim holders As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblemployee WHERE positionid = @id AND departmentid <> @d", P("@id", positionid), P("@d", departmentId)))
-            If holders > 0 Then
-                MsgBox("This position is held by " & holders & " employee(s) in its current department. Move them to another position before changing its department.", MsgBoxStyle.Exclamation, "Position In Use")
-                Exit Sub
-            End If
-        End If
-
-        If adding Then
-            If Not SetQuery("INSERT INTO tblposition (positiontitle, departmentid) VALUES (@t, @d)", P("@t", positionTitle), P("@d", departmentId)) Then Exit Sub
-            adding = False
-            Toast.Notify("Position added successfully!")
-        Else
-            If Not SetQuery("UPDATE tblposition SET positiontitle = @t, departmentid = @d WHERE id = @id", P("@t", positionTitle), P("@d", departmentId), P("@id", positionid)) Then Exit Sub
-            updating = False
-            Toast.Notify("Position updated successfully!")
-        End If
+        adding = False
+        updating = False
+        Toast.Notify(If(wasAdding, "Position added successfully!", "Position updated successfully!"))
 
         positionid = 0
         fill()
@@ -125,21 +113,20 @@
             Exit Sub
         End If
 
-        Dim employees As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblemployee WHERE positionid = @id", P("@id", positionid)))
-        If employees > 0 Then
-            MsgBox("This position is held by " & employees & " employee(s). Move them to another position before deleting it.", MsgBoxStyle.Exclamation, "Position In Use")
-            Exit Sub
-        End If
-
         Dim confirm = MsgBox("Are you sure you want to delete this position?", MsgBoxStyle.YesNo, "Confirm")
         If confirm = MsgBoxResult.No Then Exit Sub
 
-        If SetQuery("DELETE FROM tblposition WHERE id = @id", P("@id", positionid)) Then
-            positionid = 0
-            Toast.Notify("Position deleted successfully.")
-            fill()
-            clearFields()
-        End If
+        Try
+            RecordsLogic.DeletePosition(positionid)
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Position In Use")
+            Exit Sub
+        End Try
+
+        positionid = 0
+        Toast.Notify("Position deleted successfully.")
+        fill()
+        clearFields()
     End Sub
 
     Private Sub lvposition_DoubleClick(sender As Object, e As EventArgs) Handles lvposition.DoubleClick
