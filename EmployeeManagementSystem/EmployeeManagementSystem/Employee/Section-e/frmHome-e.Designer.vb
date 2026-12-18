@@ -95,6 +95,7 @@ Partial Class frmHome_e
         'Label8
         '
         Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(3, 0)
         Me.Label8.Name = "Label8"
@@ -105,9 +106,9 @@ Partial Class frmHome_e
         'lblpendingleave
         '
         Me.lblpendingleave.AutoSize = True
-        Me.lblpendingleave.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblpendingleave.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblpendingleave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblpendingleave.Location = New System.Drawing.Point(160, 40)
+        Me.lblpendingleave.Location = New System.Drawing.Point(16, 46)
         Me.lblpendingleave.Name = "lblpendingleave"
         Me.lblpendingleave.Size = New System.Drawing.Size(67, 81)
         Me.lblpendingleave.TabIndex = 1
@@ -164,6 +165,7 @@ Partial Class frmHome_e
         'Label6
         '
         Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.BackColor = System.Drawing.Color.Transparent
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label6.Location = New System.Drawing.Point(3, 0)
@@ -175,9 +177,9 @@ Partial Class frmHome_e
         'lblapprovedleave
         '
         Me.lblapprovedleave.AutoSize = True
-        Me.lblapprovedleave.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblapprovedleave.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblapprovedleave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblapprovedleave.Location = New System.Drawing.Point(160, 40)
+        Me.lblapprovedleave.Location = New System.Drawing.Point(16, 46)
         Me.lblapprovedleave.Name = "lblapprovedleave"
         Me.lblapprovedleave.Size = New System.Drawing.Size(67, 81)
         Me.lblapprovedleave.TabIndex = 1
@@ -234,6 +236,7 @@ Partial Class frmHome_e
         'Label4
         '
         Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(3, 0)
         Me.Label4.Name = "Label4"
@@ -244,9 +247,9 @@ Partial Class frmHome_e
         'lblrejectedleave
         '
         Me.lblrejectedleave.AutoSize = True
-        Me.lblrejectedleave.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblrejectedleave.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblrejectedleave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblrejectedleave.Location = New System.Drawing.Point(160, 40)
+        Me.lblrejectedleave.Location = New System.Drawing.Point(16, 46)
         Me.lblrejectedleave.Name = "lblrejectedleave"
         Me.lblrejectedleave.Size = New System.Drawing.Size(67, 81)
         Me.lblrejectedleave.TabIndex = 1
@@ -303,6 +306,7 @@ Partial Class frmHome_e
         'Label1
         '
         Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(3, 0)
         Me.Label1.Name = "Label1"
@@ -313,9 +317,9 @@ Partial Class frmHome_e
         'lbltodayattendance
         '
         Me.lbltodayattendance.AutoSize = True
-        Me.lbltodayattendance.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbltodayattendance.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbltodayattendance.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lbltodayattendance.Location = New System.Drawing.Point(128, 39)
+        Me.lbltodayattendance.Location = New System.Drawing.Point(16, 46)
         Me.lbltodayattendance.Name = "lbltodayattendance"
         Me.lbltodayattendance.Size = New System.Drawing.Size(195, 81)
         Me.lbltodayattendance.TabIndex = 1

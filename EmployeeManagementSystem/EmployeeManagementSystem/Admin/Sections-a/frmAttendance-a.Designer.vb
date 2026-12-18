@@ -102,7 +102,7 @@ Partial Class frmAttendance
         '
         'Panel4
         '
-        Me.Panel4.BackColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.Panel4.BackColor = System.Drawing.Color.White
         Me.Panel4.Controls.Add(Me.Label5)
         Me.Panel4.Controls.Add(Me.Label4)
         Me.Panel4.Controls.Add(Me.Label3)
@@ -121,7 +121,7 @@ Partial Class frmAttendance
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(418, 173)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(96, 28)
@@ -131,7 +131,7 @@ Partial Class frmAttendance
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(418, 91)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(79, 28)
@@ -141,7 +141,7 @@ Partial Class frmAttendance
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label3.Location = New System.Drawing.Point(23, 91)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(57, 28)
@@ -151,7 +151,7 @@ Partial Class frmAttendance
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(178, 12)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(69, 28)
@@ -161,7 +161,7 @@ Partial Class frmAttendance
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(23, 12)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(126, 28)
@@ -222,11 +222,11 @@ Partial Class frmAttendance
         '
         'RectangleShape2
         '
-        Me.RectangleShape2.BackColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.RectangleShape2.BackColor = System.Drawing.Color.White
         Me.RectangleShape2.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.RectangleShape2.CornerRadius = 20
         Me.RectangleShape2.Cursor = System.Windows.Forms.Cursors.Arrow
-        Me.RectangleShape2.FillColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.RectangleShape2.FillColor = System.Drawing.Color.White
         Me.RectangleShape2.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
         Me.RectangleShape2.Location = New System.Drawing.Point(2, 6)
         Me.RectangleShape2.Name = "RectangleShape2"
@@ -329,7 +329,7 @@ Partial Class frmAttendance
         Me.Label6.AutoSize = True
         Me.Label6.BackColor = System.Drawing.Color.White
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label6.Location = New System.Drawing.Point(39, 17)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(219, 32)
@@ -498,9 +498,9 @@ Partial Class frmAttendance
         Me.locksave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.locksave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.locksave.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.locksave.Location = New System.Drawing.Point(1007, 357)
+        Me.locksave.Location = New System.Drawing.Point(1071, 361)
         Me.locksave.Name = "locksave"
-        Me.locksave.Size = New System.Drawing.Size(50, 30)
+        Me.locksave.Size = New System.Drawing.Size(20, 20)
         Me.locksave.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.locksave.TabIndex = 37
         Me.locksave.TabStop = False
@@ -510,9 +510,9 @@ Partial Class frmAttendance
         Me.lockdelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockdelete.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockdelete.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.lockdelete.Location = New System.Drawing.Point(737, 357)
+        Me.lockdelete.Location = New System.Drawing.Point(795, 361)
         Me.lockdelete.Name = "lockdelete"
-        Me.lockdelete.Size = New System.Drawing.Size(50, 30)
+        Me.lockdelete.Size = New System.Drawing.Size(20, 20)
         Me.lockdelete.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.lockdelete.TabIndex = 36
         Me.lockdelete.TabStop = False
@@ -523,9 +523,9 @@ Partial Class frmAttendance
         Me.lockupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockupdate.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockupdate.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.lockupdate.Location = New System.Drawing.Point(600, 357)
+        Me.lockupdate.Location = New System.Drawing.Point(660, 361)
         Me.lockupdate.Name = "lockupdate"
-        Me.lockupdate.Size = New System.Drawing.Size(50, 30)
+        Me.lockupdate.Size = New System.Drawing.Size(20, 20)
         Me.lockupdate.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.lockupdate.TabIndex = 35
         Me.lockupdate.TabStop = False
@@ -536,9 +536,9 @@ Partial Class frmAttendance
         Me.locknew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.locknew.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.locknew.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.locknew.Location = New System.Drawing.Point(466, 357)
+        Me.locknew.Location = New System.Drawing.Point(525, 361)
         Me.locknew.Name = "locknew"
-        Me.locknew.Size = New System.Drawing.Size(50, 30)
+        Me.locknew.Size = New System.Drawing.Size(20, 20)
         Me.locknew.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.locknew.TabIndex = 34
         Me.locknew.TabStop = False

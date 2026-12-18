@@ -69,7 +69,7 @@ Partial Class LoginForm
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(13, 134)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(103, 28)
@@ -79,7 +79,7 @@ Partial Class LoginForm
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(13, 211)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(97, 28)
@@ -135,7 +135,7 @@ Partial Class LoginForm
         '
         'Panel2
         '
-        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.Panel2.BackColor = System.Drawing.Color.White
         Me.Panel2.Controls.Add(Me.piceyehide)
         Me.Panel2.Controls.Add(Me.piceyeview)
         Me.Panel2.Controls.Add(Me.Label5)
@@ -177,7 +177,7 @@ Partial Class LoginForm
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(7, 49)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(180, 28)
@@ -245,7 +245,7 @@ Partial Class LoginForm
         'RectangleShape1
         '
         Me.RectangleShape1.CornerRadius = 20
-        Me.RectangleShape1.FillColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.RectangleShape1.FillColor = System.Drawing.Color.White
         Me.RectangleShape1.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
         Me.RectangleShape1.Location = New System.Drawing.Point(9, 7)
         Me.RectangleShape1.Name = "RectangleShape1"
