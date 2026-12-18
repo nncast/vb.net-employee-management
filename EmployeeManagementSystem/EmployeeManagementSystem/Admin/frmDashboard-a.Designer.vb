@@ -39,6 +39,8 @@ Partial Class frmDashboard_a
         Me.lblattendance = New System.Windows.Forms.Label()
         Me.lblleave = New System.Windows.Forms.Label()
         Me.lblpayroll = New System.Windows.Forms.Label()
+        Me.lbllog = New System.Windows.Forms.Label()
+        Me.icolog = New System.Windows.Forms.Label()
         Me.lbllogout = New System.Windows.Forms.Label()
         Me.lblemployee = New System.Windows.Forms.Label()
         Me.lblhome = New System.Windows.Forms.Label()
@@ -66,12 +68,14 @@ Partial Class frmDashboard_a
         Me.Panel1.Controls.Add(Me.icoposition)
         Me.Panel1.Controls.Add(Me.icoattendance)
         Me.Panel1.Controls.Add(Me.icoleave)
+        Me.Panel1.Controls.Add(Me.icolog)
         Me.Panel1.Controls.Add(Me.icopayroll)
         Me.Panel1.Controls.Add(Me.icologout)
         Me.Panel1.Controls.Add(Me.lblposition)
         Me.Panel1.Controls.Add(Me.lbldepartment)
         Me.Panel1.Controls.Add(Me.lblattendance)
         Me.Panel1.Controls.Add(Me.lblleave)
+        Me.Panel1.Controls.Add(Me.lbllog)
         Me.Panel1.Controls.Add(Me.lblpayroll)
         Me.Panel1.Controls.Add(Me.lbllogout)
         Me.Panel1.Controls.Add(Me.lblemployee)
@@ -150,6 +154,19 @@ Partial Class frmDashboard_a
         Me.lblpayroll.TabIndex = 4
         Me.lblpayroll.Text = "Payroll"
         Me.lblpayroll.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'lbllog
+        '
+        Me.lbllog.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.lbllog.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbllog.ForeColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(155, Byte), Integer), CType(CType(171, Byte), Integer))
+        Me.lbllog.Location = New System.Drawing.Point(56, 539)
+        Me.lbllog.Name = "lbllog"
+        Me.lbllog.Padding = New System.Windows.Forms.Padding(52, 0, 0, 0)
+        Me.lbllog.Size = New System.Drawing.Size(216, 45)
+        Me.lbllog.TabIndex = 5
+        Me.lbllog.Text = "Activity log"
+        Me.lbllog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'lbllogout
         '
@@ -314,6 +331,18 @@ Partial Class frmDashboard_a
         Me.icopayroll.TabIndex = 18
         Me.icopayroll.Text = ChrW(&HE8EF)
         Me.icopayroll.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'icolog
+        '
+        Me.icolog.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.icolog.Font = New System.Drawing.Font("Segoe MDL2 Assets", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.icolog.ForeColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(155, Byte), Integer), CType(CType(171, Byte), Integer))
+        Me.icolog.Location = New System.Drawing.Point(72, 539)
+        Me.icolog.Name = "icolog"
+        Me.icolog.Size = New System.Drawing.Size(32, 45)
+        Me.icolog.TabIndex = 19
+        Me.icolog.Text = ChrW(&HE81C)
+        Me.icolog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'icologout
         '
@@ -487,6 +516,8 @@ Partial Class frmDashboard_a
     Friend WithEvents lblattendance As System.Windows.Forms.Label
     Friend WithEvents lblleave As System.Windows.Forms.Label
     Friend WithEvents lblpayroll As System.Windows.Forms.Label
+    Friend WithEvents lbllog As System.Windows.Forms.Label
+    Friend WithEvents icolog As System.Windows.Forms.Label
     Friend WithEvents lbllogout As System.Windows.Forms.Label
     Friend WithEvents lblemployee As System.Windows.Forms.Label
     Friend WithEvents lblhome As System.Windows.Forms.Label

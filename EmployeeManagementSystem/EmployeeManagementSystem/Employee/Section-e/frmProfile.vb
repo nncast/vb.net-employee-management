@@ -21,17 +21,16 @@
                     Exit Sub
                 End If
 
-                If newPass.Length < MinPasswordLength Then
-                    MsgBox("The new password must be at least " & MinPasswordLength & " characters.", MsgBoxStyle.Critical, "Password Error")
-                    Exit Sub
-                End If
-
                 If newPass = confirmNewPass Then
-                    If SetQuery("UPDATE tbllogin SET password = @p WHERE employeeid = @id", P("@p", HashPassword(newPass)), P("@id", loggedinemployeeid)) Then
-                        clearfields()
+                    Try
+                        EmployeeLogic.ChangePassword(loggedinemployeeid, newPass)
+                    Catch ex As Exception
+                        MsgBox(ex.Message, MsgBoxStyle.Critical, "Password Error")
+                        Exit Sub
+                    End Try
 
-                        Toast.Notify("Password changed successfully!")
-                    End If
+                    clearfields()
+                    Toast.Notify("Password changed successfully!")
                 Else
                     MsgBox("The new password and confirmation do not match.", MsgBoxStyle.Critical, "Password Mismatch")
                 End If

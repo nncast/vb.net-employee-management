@@ -85,6 +85,13 @@
         frmLeave.loadform()
     End Sub
 
+    Private Sub lbllog_Click(sender As Object, e As EventArgs) Handles lbllog.Click, icolog.Click
+        labelclickedA(lbllog)
+        switchPanel(frmActivityLog)
+        lbltitle.Text = "Activity log"
+        frmActivityLog.loadform()
+    End Sub
+
     Private Sub lblpayroll_Click(sender As Object, e As EventArgs) Handles lblpayroll.Click, icopayroll.Click
         labelclickedA(lblpayroll)
         switchPanel(frmPayroll)

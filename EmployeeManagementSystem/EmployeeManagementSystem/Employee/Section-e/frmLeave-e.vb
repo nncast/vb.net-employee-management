@@ -69,44 +69,19 @@
             Exit Sub
         End If
 
-        If reason.Length > 255 Then
-            MsgBox("The reason can be at most 255 characters.", MsgBoxStyle.Exclamation, "Too Long")
-            Exit Sub
-        End If
-
-        If dateFrom > dateTo Then
-            MsgBox("'From' date cannot be greater than 'To' date.", MsgBoxStyle.Critical, "Date Error")
-            Exit Sub
-        End If
-
-        Dim excludeId As Integer = If(updating, selectedRequestId, -1)
-        If CInt(GetValue("SELECT COUNT(*) FROM tblleaverequests WHERE employeeid = @e AND status IN ('Pending', 'Approved') AND id <> @id AND datefrom <= @t AND dateto >= @f",
-                         P("@e", loggedinemployeeid), P("@id", excludeId), P("@f", dateFrom.ToString("yyyy-MM-dd")), P("@t", dateTo.ToString("yyyy-MM-dd")))) > 0 Then
-            MsgBox("These dates overlap another pending or approved leave request.", MsgBoxStyle.Exclamation, "Overlapping Leave")
-            Exit Sub
-        End If
-
-        If adding Then
-            If Not SetQuery("INSERT INTO tblleaverequests (employeeid, datefrom, dateto, reason, status) VALUES (@e, @f, @t, @r, 'Pending')",
-                            P("@e", loggedinemployeeid), P("@f", dateFrom.ToString("yyyy-MM-dd")), P("@t", dateTo.ToString("yyyy-MM-dd")), P("@r", reason)) Then Exit Sub
-            Toast.Notify("Your leave request has been submitted successfully!")
-        Else
-            ' Only the employee's own request, and only while it is still pending.
-            Dim changed As Integer
-            Try
-                changed = Execute("UPDATE tblleaverequests SET datefrom = @f, dateto = @t, reason = @r WHERE id = @id AND employeeid = @e AND status = 'Pending'",
-                                  P("@f", dateFrom.ToString("yyyy-MM-dd")), P("@t", dateTo.ToString("yyyy-MM-dd")), P("@r", reason), P("@id", selectedRequestId), P("@e", loggedinemployeeid))
-            Catch ex As Exception
-                MsgBox("Could not update the leave request: " & ex.Message, MsgBoxStyle.Critical, "Error")
-                Exit Sub
-            End Try
-
-            If changed = 0 Then
-                MsgBox("This leave request has already been reviewed, so it can no longer be changed.", MsgBoxStyle.Exclamation, "Not Pending")
+        Try
+            If adding Then
+                LeaveLogic.RequestLeave(loggedinemployeeid, dateFrom, dateTo, reason)
+                Toast.Notify("Your leave request has been submitted successfully!")
             Else
+                ' Only the employee's own request, and only while it is still pending.
+                LeaveLogic.UpdateLeaveRequest(selectedRequestId, loggedinemployeeid, dateFrom, dateTo, reason)
                 Toast.Notify("Leave request updated successfully!")
             End If
-        End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Saved")
+            Exit Sub
+        End Try
 
         clearfields()
         fill()
@@ -191,11 +166,12 @@
         End If
 
         If MsgBox("Are you sure you want to delete this leave request?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Delete Confirmation") = MsgBoxResult.Yes Then
-            Dim deleted As Integer
+            Dim deleted As Integer = 0
             Try
-                deleted = Execute("DELETE FROM tblleaverequests WHERE id = @id AND employeeid = @e AND status = 'Pending'", P("@id", selectedRequestId), P("@e", loggedinemployeeid))
+                LeaveLogic.DeleteLeaveRequest(selectedRequestId, loggedinemployeeid)
+                deleted = 1
             Catch ex As Exception
-                MsgBox("Could not delete the leave request: " & ex.Message, MsgBoxStyle.Critical, "Error")
+                MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Deleted")
                 Exit Sub
             End Try
 
