@@ -135,6 +135,7 @@ Partial Class frmHome
         'Label1
         '
         Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(3, 0)
         Me.Label1.Name = "Label1"
@@ -145,9 +146,9 @@ Partial Class frmHome
         'lblemp
         '
         Me.lblemp.AutoSize = True
-        Me.lblemp.Font = New System.Drawing.Font("Segoe UI", 48.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblemp.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblemp.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblemp.Location = New System.Drawing.Point(128, 22)
+        Me.lblemp.Location = New System.Drawing.Point(16, 46)
         Me.lblemp.Name = "lblemp"
         Me.lblemp.Size = New System.Drawing.Size(88, 106)
         Me.lblemp.TabIndex = 1
@@ -204,6 +205,7 @@ Partial Class frmHome
         'Label4
         '
         Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(3, 0)
         Me.Label4.Name = "Label4"
@@ -214,9 +216,9 @@ Partial Class frmHome
         'lblpresent
         '
         Me.lblpresent.AutoSize = True
-        Me.lblpresent.Font = New System.Drawing.Font("Segoe UI", 48.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblpresent.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblpresent.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblpresent.Location = New System.Drawing.Point(128, 22)
+        Me.lblpresent.Location = New System.Drawing.Point(16, 46)
         Me.lblpresent.Name = "lblpresent"
         Me.lblpresent.Size = New System.Drawing.Size(88, 106)
         Me.lblpresent.TabIndex = 1
@@ -273,6 +275,7 @@ Partial Class frmHome
         'Label6
         '
         Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.BackColor = System.Drawing.Color.Transparent
         Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label6.Location = New System.Drawing.Point(3, 0)
@@ -284,9 +287,9 @@ Partial Class frmHome
         'lblonleave
         '
         Me.lblonleave.AutoSize = True
-        Me.lblonleave.Font = New System.Drawing.Font("Segoe UI", 48.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblonleave.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblonleave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblonleave.Location = New System.Drawing.Point(128, 22)
+        Me.lblonleave.Location = New System.Drawing.Point(16, 46)
         Me.lblonleave.Name = "lblonleave"
         Me.lblonleave.Size = New System.Drawing.Size(88, 106)
         Me.lblonleave.TabIndex = 1
@@ -343,6 +346,7 @@ Partial Class frmHome
         'Label8
         '
         Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Segoe UI Semibold", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(3, 0)
         Me.Label8.Name = "Label8"
@@ -353,9 +357,9 @@ Partial Class frmHome
         'lblpendingleave
         '
         Me.lblpendingleave.AutoSize = True
-        Me.lblpendingleave.Font = New System.Drawing.Font("Segoe UI", 48.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblpendingleave.Font = New System.Drawing.Font("Segoe UI", 34.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblpendingleave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lblpendingleave.Location = New System.Drawing.Point(128, 22)
+        Me.lblpendingleave.Location = New System.Drawing.Point(16, 46)
         Me.lblpendingleave.Name = "lblpendingleave"
         Me.lblpendingleave.Size = New System.Drawing.Size(88, 106)
         Me.lblpendingleave.TabIndex = 1
@@ -392,24 +396,24 @@ Partial Class frmHome
         '
         'Panel14
         '
-        Me.Panel14.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.Panel14.BackColor = System.Drawing.Color.White
         Me.Panel14.Controls.Add(Me.lvposition)
         Me.Panel14.Controls.Add(Me.Label9)
-        Me.Panel14.Location = New System.Drawing.Point(18, 20)
+        Me.Panel14.Location = New System.Drawing.Point(18, 18)
         Me.Panel14.Name = "Panel14"
-        Me.Panel14.Size = New System.Drawing.Size(381, 216)
+        Me.Panel14.Size = New System.Drawing.Size(395, 216)
         Me.Panel14.TabIndex = 2
         '
         'lvposition
         '
-        Me.lvposition.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.lvposition.BackColor = System.Drawing.Color.White
         Me.lvposition.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvposition.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader1, Me.ColumnHeader2, Me.ColumnHeader3})
-        Me.lvposition.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
+        Me.lvposition.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lvposition.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None
-        Me.lvposition.Location = New System.Drawing.Point(67, 46)
+        Me.lvposition.Location = New System.Drawing.Point(16, 52)
         Me.lvposition.Name = "lvposition"
-        Me.lvposition.Size = New System.Drawing.Size(292, 148)
+        Me.lvposition.Size = New System.Drawing.Size(367, 156)
         Me.lvposition.TabIndex = 1
         Me.lvposition.UseCompatibleStateImageBehavior = False
         Me.lvposition.View = System.Windows.Forms.View.Details
@@ -431,7 +435,8 @@ Partial Class frmHome
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
+        Me.Label9.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label9.Location = New System.Drawing.Point(16, 19)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(90, 28)
@@ -452,7 +457,7 @@ Partial Class frmHome
         '
         Me.RectangleShape5.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.RectangleShape5.CornerRadius = 30
-        Me.RectangleShape5.FillColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.RectangleShape5.FillColor = System.Drawing.Color.White
         Me.RectangleShape5.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
         Me.RectangleShape5.Location = New System.Drawing.Point(4, 4)
         Me.RectangleShape5.Name = "RectangleShape1"
@@ -469,24 +474,24 @@ Partial Class frmHome
         '
         'Panel16
         '
-        Me.Panel16.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.Panel16.BackColor = System.Drawing.Color.White
         Me.Panel16.Controls.Add(Me.lvdepartment)
         Me.Panel16.Controls.Add(Me.Label10)
-        Me.Panel16.Location = New System.Drawing.Point(18, 20)
+        Me.Panel16.Location = New System.Drawing.Point(18, 18)
         Me.Panel16.Name = "Panel16"
-        Me.Panel16.Size = New System.Drawing.Size(381, 216)
+        Me.Panel16.Size = New System.Drawing.Size(395, 216)
         Me.Panel16.TabIndex = 2
         '
         'lvdepartment
         '
-        Me.lvdepartment.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.lvdepartment.BackColor = System.Drawing.Color.White
         Me.lvdepartment.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvdepartment.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader4, Me.ColumnHeader5, Me.ColumnHeader6})
-        Me.lvdepartment.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
+        Me.lvdepartment.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lvdepartment.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None
-        Me.lvdepartment.Location = New System.Drawing.Point(67, 46)
+        Me.lvdepartment.Location = New System.Drawing.Point(16, 52)
         Me.lvdepartment.Name = "lvdepartment"
-        Me.lvdepartment.Size = New System.Drawing.Size(292, 148)
+        Me.lvdepartment.Size = New System.Drawing.Size(367, 156)
         Me.lvdepartment.TabIndex = 2
         Me.lvdepartment.UseCompatibleStateImageBehavior = False
         Me.lvdepartment.View = System.Windows.Forms.View.Details
@@ -508,7 +513,8 @@ Partial Class frmHome
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
+        Me.Label10.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label10.Location = New System.Drawing.Point(16, 19)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(125, 28)
@@ -529,7 +535,7 @@ Partial Class frmHome
         '
         Me.RectangleShape6.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.RectangleShape6.CornerRadius = 30
-        Me.RectangleShape6.FillColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
+        Me.RectangleShape6.FillColor = System.Drawing.Color.White
         Me.RectangleShape6.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
         Me.RectangleShape6.Location = New System.Drawing.Point(4, 4)
         Me.RectangleShape6.Name = "RectangleShape1"
@@ -561,7 +567,7 @@ Partial Class frmHome
         Me.lvrecentactivity.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.lvrecentactivity.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader7, Me.ColumnHeader8, Me.ColumnHeader9, Me.ColumnHeader10, Me.ColumnHeader11, Me.ColumnHeader12, Me.ColumnHeader13})
         Me.lvrecentactivity.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.lvrecentactivity.Location = New System.Drawing.Point(8, 67)
+        Me.lvrecentactivity.Location = New System.Drawing.Point(16, 67)
         Me.lvrecentactivity.Name = "lvrecentactivity"
         Me.lvrecentactivity.Size = New System.Drawing.Size(643, 369)
         Me.lvrecentactivity.Sorting = System.Windows.Forms.SortOrder.Ascending
@@ -607,6 +613,7 @@ Partial Class frmHome
         'Label12
         '
         Me.Label12.AutoSize = True
+        Me.Label12.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label12.Location = New System.Drawing.Point(16, 19)
         Me.Label12.Name = "Label12"

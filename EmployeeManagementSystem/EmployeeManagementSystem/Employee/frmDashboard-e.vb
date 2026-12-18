@@ -5,12 +5,14 @@
     Private Sub frmDashboard_e_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
         switchPanel(frmHome_e)
+        labelclickedE(lblhome)
         UpdateDateTime()
 
         timer.Interval = 1000
         AddHandler timer.Tick, AddressOf Timer_Tick
         timer.Start()
         LoadEmployeeInfo()
+        lbltitle.Text = Greeting()
     End Sub
 
     Private Sub Timer_Tick(sender As Object, e As EventArgs)
@@ -30,21 +32,21 @@
         frm.Show()
     End Sub
 
-    Private Sub lblhome_Click(sender As Object, e As EventArgs) Handles lblhome.Click
+    Private Sub lblhome_Click(sender As Object, e As EventArgs) Handles lblhome.Click, icohome.Click
         labelclickedE(lblhome)
         switchPanel(frmHome_e)
-        lbltitle.Text = "Dashboard"
+        lbltitle.Text = Greeting()
         frmHome_e.fill()
     End Sub
 
-    Private Sub lblprofile_Click(sender As Object, e As EventArgs) Handles lblprofile.Click
+    Private Sub lblprofile_Click(sender As Object, e As EventArgs) Handles lblprofile.Click, icoprofile.Click
         labelclickedE(lblprofile)
         switchPanel(frmProfile)
-        lbltitle.Text = "Profile"
+        lbltitle.Text = "My profile"
         frmProfile.clearfields()
     End Sub
 
-    Private Sub lblleave_Click(sender As Object, e As EventArgs) Handles lblleave.Click
+    Private Sub lblleave_Click(sender As Object, e As EventArgs) Handles lblleave.Click, icoleave.Click
         labelclickedE(lblleave)
         switchPanel(frmLeave_e)
         lbltitle.Text = "Leave"
@@ -54,7 +56,7 @@
         frmLeave_e.loadform()
     End Sub
 
-    Private Sub lblattendance_Click(sender As Object, e As EventArgs) Handles lblattendance.Click
+    Private Sub lblattendance_Click(sender As Object, e As EventArgs) Handles lblattendance.Click, icoattendance.Click
         labelclickedE(lblattendance)
         switchPanel(frmAttendance_e)
         lbltitle.Text = "Attendance"
@@ -62,7 +64,7 @@
         frmAttendance_e.fill()
     End Sub
 
-    Private Sub lbllogout_Click(sender As Object, e As EventArgs) Handles lbllogout.Click
+    Private Sub lbllogout_Click(sender As Object, e As EventArgs) Handles lbllogout.Click, icologout.Click
         If MsgBox("Are you sure you want to log out?", MsgBoxStyle.Question + MsgBoxStyle.YesNo) = MsgBoxResult.Yes Then
             Me.Hide()
             LoginForm.Show()
@@ -93,5 +95,17 @@
     ' for, and keeps the drawn panels in step with the anchored ones.
     Private Sub ResponsiveLoad(sender As Object, e As EventArgs) Handles MyBase.Load
         Responsive.Hold(Me)
+        Responsive.Follow(Me.RectangleShape1, Responsive.Follows.Height)
     End Sub
+
+    ' The headline on the dashboard page: the reference greets the person by
+    ' name rather than repeating the word "Dashboard".
+    Private Function Greeting() As String
+        Dim hour As Integer = DateTime.Now.Hour
+        Dim part As String = If(hour < 12, "Good morning", If(hour < 18, "Good afternoon", "Good evening"))
+        Dim who As String = lblempname.Text.Trim()
+        If who.Length = 0 OrElse who = "Name" Then Return part
+        Return part & ", " & who.Split(" "c)(0)
+    End Function
+
 End Class

@@ -180,6 +180,7 @@
     </Compile>
     <Compile Include="Conn.vb" />
     <Compile Include="Responsive.vb" />
+    <Compile Include="Ui.vb" />
     <Compile Include="Toast.vb" />
     <Compile Include="LoginForm.vb">
       <SubType>Form</SubType>

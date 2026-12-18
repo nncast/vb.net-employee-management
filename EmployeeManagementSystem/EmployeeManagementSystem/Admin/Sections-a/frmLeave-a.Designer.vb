@@ -99,7 +99,7 @@ Partial Class frmLeave
         Me.Label4.AutoSize = True
         Me.Label4.BackColor = System.Drawing.Color.White
         Me.Label4.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label4.Location = New System.Drawing.Point(21, 15)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(170, 32)
@@ -193,7 +193,7 @@ Partial Class frmLeave
         '
         'pnlinput
         '
-        Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.pnlinput.BackColor = System.Drawing.Color.White
         Me.pnlinput.Controls.Add(Me.Label3)
         Me.pnlinput.Controls.Add(Me.Label2)
         Me.pnlinput.Controls.Add(Me.txtreason)
@@ -208,7 +208,7 @@ Partial Class frmLeave
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label3.Location = New System.Drawing.Point(260, 9)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(74, 28)
@@ -218,7 +218,7 @@ Partial Class frmLeave
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(12, 102)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(82, 28)
@@ -237,7 +237,7 @@ Partial Class frmLeave
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.SystemColors.ControlDarkDark
+        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
         Me.Label5.Location = New System.Drawing.Point(12, 9)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(108, 28)
@@ -271,7 +271,7 @@ Partial Class frmLeave
         'RectangleShape2
         '
         Me.RectangleShape2.CornerRadius = 20
-        Me.RectangleShape2.FillColor = System.Drawing.Color.FromArgb(CType(CType(214, Byte), Integer), CType(CType(209, Byte), Integer), CType(CType(203, Byte), Integer))
+        Me.RectangleShape2.FillColor = System.Drawing.Color.White
         Me.RectangleShape2.FillStyle = Microsoft.VisualBasic.PowerPacks.FillStyle.Solid
         Me.RectangleShape2.Location = New System.Drawing.Point(2, 3)
         Me.RectangleShape2.Name = "RectangleShape2"
@@ -292,7 +292,7 @@ Partial Class frmLeave
         Me.Label8.AutoSize = True
         Me.Label8.BackColor = System.Drawing.Color.White
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(16, 21)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(147, 32)
@@ -414,9 +414,9 @@ Partial Class frmLeave
         Me.lockreject.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockreject.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockreject.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.lockreject.Location = New System.Drawing.Point(1021, 366)
+        Me.lockreject.Location = New System.Drawing.Point(1082, 371)
         Me.lockreject.Name = "lockreject"
-        Me.lockreject.Size = New System.Drawing.Size(50, 30)
+        Me.lockreject.Size = New System.Drawing.Size(20, 20)
         Me.lockreject.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.lockreject.TabIndex = 37
         Me.lockreject.TabStop = False
@@ -427,9 +427,9 @@ Partial Class frmLeave
         Me.lockapprove.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lockapprove.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
         Me.lockapprove.Image = Global.EmployeeManagementSystem.My.Resources.Resources.locked
-        Me.lockapprove.Location = New System.Drawing.Point(887, 366)
+        Me.lockapprove.Location = New System.Drawing.Point(947, 371)
         Me.lockapprove.Name = "lockapprove"
-        Me.lockapprove.Size = New System.Drawing.Size(50, 30)
+        Me.lockapprove.Size = New System.Drawing.Size(20, 20)
         Me.lockapprove.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
         Me.lockapprove.TabIndex = 36
         Me.lockapprove.TabStop = False

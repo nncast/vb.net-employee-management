@@ -49,4 +49,10 @@
         txtnewpass2.Clear()
     End Sub
 
+    ' A switched-off button's caption is drawn in grey by Windows, which
+    ' would vanish into the filled buttons here. Ui redraws them.
+    Private Sub UiLoad(sender As Object, e As EventArgs) Handles MyBase.Load
+        Ui.TrackButtons(Me)
+    End Sub
+
 End Class
