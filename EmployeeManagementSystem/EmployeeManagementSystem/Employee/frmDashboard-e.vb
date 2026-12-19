@@ -50,10 +50,7 @@
         labelclickedE(lblleave)
         switchPanel(frmLeave_e)
         lbltitle.Text = "Leave"
-        frmLeave_e.clearfields()
-        frmLeave_e.loadform()
         frmLeave_e.fill()
-        frmLeave_e.loadform()
     End Sub
 
     Private Sub lblattendance_Click(sender As Object, e As EventArgs) Handles lblattendance.Click, icoattendance.Click

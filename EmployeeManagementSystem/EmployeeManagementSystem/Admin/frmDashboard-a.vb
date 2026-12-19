@@ -42,37 +42,27 @@
         labelclickedA(lblemployee)
         switchPanel(frmEmployee)
         lbltitle.Text = "Employees"
-        frmEmployee.clearfields()
         frmEmployee.fill()
-        frmEmployee.fillDepartments()
-        frmEmployee.loadform()
     End Sub
 
     Private Sub lbldepartment_Click(sender As Object, e As EventArgs) Handles lbldepartment.Click, icodepartment.Click
         labelclickedA(lbldepartment)
         switchPanel(frmDepartment)
         lbltitle.Text = "Departments"
-        frmDepartment.clearfields()
         frmDepartment.fill()
-        frmDepartment.loadform()
     End Sub
 
     Private Sub lblposition_Click(sender As Object, e As EventArgs) Handles lblposition.Click, icoposition.Click
         labelclickedA(lblposition)
         switchPanel(frmPosition)
         lbltitle.Text = "Positions"
-        frmPosition.clearFields()
-        frmPosition.fillDepartments()
         frmPosition.fill()
-        frmPosition.loadform()
     End Sub
 
     Private Sub lblattendance_Click(sender As Object, e As EventArgs) Handles lblattendance.Click, icoattendance.Click
         labelclickedA(lblattendance)
         switchPanel(frmAttendance)
         lbltitle.Text = "Attendance"
-        frmAttendance.clearfields()
-        frmAttendance.fillEmployeeList()
         frmAttendance.fill()
     End Sub
 
@@ -80,9 +70,7 @@
         labelclickedA(lblleave)
         switchPanel(frmLeave)
         lbltitle.Text = "Leave"
-        frmLeave.clearfields()
         frmLeave.fill()
-        frmLeave.loadform()
     End Sub
 
     Private Sub lbllog_Click(sender As Object, e As EventArgs) Handles lbllog.Click, icolog.Click
@@ -96,10 +84,7 @@
         labelclickedA(lblpayroll)
         switchPanel(frmPayroll)
         lbltitle.Text = "Payroll"
-        frmPayroll.clearFields()
-        frmPayroll.fillEmployeeList()
         frmPayroll.fill()
-        frmPayroll.loadform()
     End Sub
 
     Private Sub lbllogout_Click(sender As Object, e As EventArgs) Handles lbllogout.Click, icologout.Click

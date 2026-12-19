@@ -1,23 +1,9 @@
 ﻿Public Class frmDepartment
-    Public adding As Boolean = False
-    Public updating As Boolean = False
     Public deptid As Integer = Nothing
 
     Private Sub frmDepartment_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
-
-        loadform()
-    End Sub
-
-    Public Sub loadform()
-        btnnew.Enabled = True
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
-
-        locknew.Visible = False
-        lockupdate.Visible = False
-        lockdelete.Visible = False
-        locksave.Visible = True
+        fill()
     End Sub
 
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
@@ -39,12 +25,20 @@
         Next
     End Sub
 
+    ' New, Update and the list's double-click all go through the same dialog:
+    ' it takes the department id -- 0 to add -- and answers with its DialogResult.
+    Private Sub OpenDepartment(recordId As Integer)
+        Using dlg As New DlgDepartment()
+            dlg.RecordID = recordId
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                fill()
+                deptid = Nothing
+            End If
+        End Using
+    End Sub
+
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
-        enablebuttons()
-        clearfields()
-        deptid = Nothing
-        adding = True
-        pnlinput.Enabled = True
+        OpenDepartment(0)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
@@ -52,38 +46,20 @@
             MsgBox("Select a department to update.", MsgBoxStyle.Information, "No Selection")
             Exit Sub
         End If
-
-        enablebuttons()
-        updating = True
-        pnlinput.Enabled = True
+        OpenDepartment(deptid)
     End Sub
 
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If Not (adding Or updating) Then Exit Sub
-
-        Dim deptname As String = txtdeptname.Text.Trim()
-        If deptname = "" Then
-            MsgBox("Department name is required!", MsgBoxStyle.Critical, "Validation Error")
+    Private Sub lvdept_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lvdept.SelectedIndexChanged
+        If lvdept.SelectedItems.Count = 0 Then
+            deptid = Nothing
             Exit Sub
         End If
+        deptid = CInt(lvdept.SelectedItems(0).SubItems(0).Text)
+    End Sub
 
-        Dim wasAdding As Boolean = adding
-        Try
-            RecordsLogic.SaveDepartment(If(adding, 0, deptid), deptname)
-        Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Critical, "Error")
-            Exit Sub
-        End Try
-
-        adding = False
-        updating = False
-        Toast.Notify(If(wasAdding, "Department added successfully!", "Department updated successfully!"))
-
-        deptid = Nothing
-        fill()
-        clearfields()
-        disablebuttons()
-        pnlinput.Enabled = False
+    Private Sub lvdept_DoubleClick(sender As Object, e As EventArgs) Handles lvdept.DoubleClick
+        If lvdept.SelectedItems.Count = 0 Then Exit Sub
+        OpenDepartment(CInt(lvdept.SelectedItems(0).SubItems(0).Text))
     End Sub
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -102,75 +78,9 @@
 
             deptid = Nothing
             fill()
-            clearfields()
             Toast.Notify("Department deleted successfully!")
         End If
     End Sub
-
-    Private Sub lvdept_DoubleClick(sender As Object, e As EventArgs) Handles lvdept.DoubleClick
-        If adding Or updating Or lvdept.SelectedItems.Count = 0 Then Exit Sub
-
-        deptid = CInt(lvdept.SelectedItems(0).SubItems(0).Text)
-        txtdeptname.Text = lvdept.SelectedItems(0).SubItems(1).Text
-
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-
-        lockupdate.Visible = False
-        lockdelete.Visible = False
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        If adding Then
-            If MsgBox("Are you sure you want to cancel adding new department information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                adding = False
-            Else
-                Exit Sub
-            End If
-        ElseIf updating Then
-            If MsgBox("Are you sure you want to cancel updating department information?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                updating = False
-            Else
-                Exit Sub
-            End If
-        End If
-
-        disablebuttons()
-        clearfields()
-        pnlinput.Enabled = False
-        deptid = Nothing
-    End Sub
-
-    Public Sub enablebuttons()
-        btnnew.Enabled = 0
-        btnupdate.Enabled = 0
-        btndelete.Enabled = 0
-        btncancel.Enabled = 1
-        btnsave.Enabled = 1
-
-        locknew.Visible = True
-        lockupdate.Visible = True
-        lockdelete.Visible = True
-        locksave.Visible = False
-    End Sub
-
-    Public Sub disablebuttons()
-        btnnew.Enabled = 1
-        btnupdate.Enabled = 1
-        btndelete.Enabled = 1
-        btncancel.Enabled = 1
-        btnsave.Enabled = 0
-
-        locknew.Visible = False
-        lockupdate.Visible = False
-        lockdelete.Visible = False
-        locksave.Visible = True
-    End Sub
-
-    Public Sub clearfields()
-        txtdeptname.Clear()
-    End Sub
-
 
     ' Window resizing. Holds the window to the size this layout was drawn
     ' for, and keeps the drawn panels in step with the anchored ones.
