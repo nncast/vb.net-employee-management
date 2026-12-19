@@ -1,15 +1,7 @@
 ﻿Public Class frmLeave
-    Private selectedRequestId As Integer = -1
-
     Private Sub frmLeave_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Connect()
-
-        loadform()
-    End Sub
-
-    Public Sub loadform()
-        pnlinput.Enabled = False
-        clearfields()
+        fill()
     End Sub
 
     Public Sub fill()
@@ -62,76 +54,25 @@
 
             Select Case row("status").ToString()
                 Case "Approved"
-                    item.ForeColor = Color.Green
+                    item.ForeColor = Color.FromArgb(26, 127, 55)
                 Case "Rejected"
-                    item.ForeColor = Color.Red
+                    item.ForeColor = Color.FromArgb(185, 28, 28)
                 Case Else
-                    item.ForeColor = Color.Black
+                    item.ForeColor = Color.FromArgb(27, 3, 29)
             End Select
         Next
     End Sub
 
-    Private Sub btnapprove_Click(sender As Object, e As EventArgs) Handles btnapprove.Click
-        If selectedRequestId = -1 Then Exit Sub
-
-        Dim marked As Integer
-        Try
-            marked = LeaveLogic.ApproveLeave(selectedRequestId, dtpdatefrom.Value.Date, dtpdateto.Value.Date)
-        Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Approved")
-            clearfields()
-            fill()
-            Exit Sub
-        End Try
-
-        MsgBox("Leave request approved and attendance updated (" & marked & " day(s) marked On Leave).", MsgBoxStyle.Information, "Status Updated")
-        clearfields()
-        fill()
-    End Sub
-
-    Private Sub btnreject_Click(sender As Object, e As EventArgs) Handles btnreject.Click
-        If selectedRequestId = -1 Then Exit Sub
-
-        Try
-            LeaveLogic.RejectLeave(selectedRequestId)
-            MsgBox("Leave request rejected.", MsgBoxStyle.Information, "Status Updated")
-            clearfields()
-            fill()
-        Catch ex As Exception
-            MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Rejected")
-            clearfields()
-            fill()
-        End Try
-    End Sub
-
-    Public Sub clearfields()
-        selectedRequestId = -1
-        dtpdatefrom.Value = DateTime.Now
-        dtpdateto.Value = DateTime.Now
-        txtreason.Clear()
-        btnapprove.Enabled = False
-        btnreject.Enabled = False
-
-        lockapprove.Visible = True
-        lockreject.Visible = True
-    End Sub
-
+    ' Double-clicking a pending request opens the review dialog: it takes the
+    ' request id and answers with its DialogResult. Approve and Reject both
+    ' come back as OK, so the lists are refilled either way.
     Private Sub lvpendingleave_DoubleClick(sender As Object, e As EventArgs) Handles lvpendingleave.DoubleClick
-        If lvpendingleave.SelectedItems.Count > 0 Then
-            Dim item As ListViewItem = lvpendingleave.SelectedItems(0)
-            selectedRequestId = CInt(item.SubItems(0).Text)
-            dtpdatefrom.Value = Date.Parse(item.SubItems(2).Text)
-            dtpdateto.Value = Date.Parse(item.SubItems(3).Text)
-            txtreason.Text = item.SubItems(4).Text
+        If lvpendingleave.SelectedItems.Count = 0 Then Exit Sub
 
-            btnapprove.Enabled = True
-            btnreject.Enabled = True
-
-            pnlinput.Enabled = True
-            lockapprove.Visible = False
-            lockreject.Visible = False
-        End If
-
+        Using dlg As New DlgLeaveReview()
+            dlg.RecordID = CInt(lvpendingleave.SelectedItems(0).SubItems(0).Text)
+            If dlg.ShowDialog(Me) = DialogResult.OK Then fill()
+        End Using
     End Sub
 
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
@@ -140,12 +81,6 @@
 
     Private Sub txtsearchleave_TextChanged(sender As Object, e As EventArgs) Handles txtsearchleave.TextChanged
         fill()
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        clearfields()
-        pnlinput.Enabled = False
-        selectedRequestId = -1
     End Sub
 
     ' Window resizing. Holds the window to the size this layout was drawn

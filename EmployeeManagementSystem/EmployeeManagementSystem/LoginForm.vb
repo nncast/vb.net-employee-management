@@ -1,5 +1,6 @@
 ﻿Public Class LoginForm
     Private Sub LoginForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        AppIcon.Hook()
         Connect()
 
         ' The password is hidden while typing; the eye icon shows it.

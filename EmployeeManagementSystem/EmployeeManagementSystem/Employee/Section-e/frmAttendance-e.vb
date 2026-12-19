@@ -37,15 +37,15 @@
 
             Select Case row("status").ToString()
                 Case "Present"
-                    item.ForeColor = Color.Green
+                    item.ForeColor = Color.FromArgb(26, 127, 55)
                 Case "Late"
-                    item.ForeColor = Color.Orange
+                    item.ForeColor = Color.FromArgb(180, 83, 9)
                 Case "Absent"
-                    item.ForeColor = Color.Red
+                    item.ForeColor = Color.FromArgb(185, 28, 28)
                 Case "On Leave"
                     item.ForeColor = Color.Blue
                 Case Else
-                    item.ForeColor = Color.Black
+                    item.ForeColor = Color.FromArgb(27, 3, 29)
             End Select
         Next
     End Sub
