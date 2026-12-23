@@ -21,10 +21,11 @@ The system supports role-based access for admins and employees, providing a cent
 > **Current version: v0.6.1** — a maintenance release: the copyright notice now reads 2026. See [Releases](https://github.com/nncast/vb.net-employee-management/releases) for what changed in each version.
 
 <p align="center">
-  <img width="400" alt="Login form." src="https://github.com/user-attachments/assets/13cdf984-6f63-4d7c-ac41-e82849ad4e6d" />
-  <img width="400" alt="Dashboard form for admin." src="https://github.com/user-attachments/assets/309c94f9-9318-4f23-9006-afb019269b60" />
-  <img width="400" alt="Employee management form." src="https://github.com/user-attachments/assets/c4c6b101-b229-4497-8fa8-add216a87fe0" />
-  <img width="400" alt="Attendance form." src="https://github.com/user-attachments/assets/31ed770f-a1e3-4fcc-a2bb-0fbd47b83f36" />
+  <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
+  <img src="assets/screenshots/home.png" width="400" alt="Admin dashboard"/>
+  <img src="assets/screenshots/employees.png" width="400" alt="Employee list"/>
+  <img src="assets/screenshots/attendance.png" width="400" alt="Attendance history"/>
+  <img src="assets/screenshots/dialog-employee.png" width="400" alt="The new employee dialog"/>
 </p>
 
 ## Features
@@ -39,6 +40,7 @@ The system supports role-based access for admins and employees, providing a cent
 - Sidebar grouped into sections with icons, marking the section you have open
 - Activity log of every save, edit and delete, with the employee who did it
 - Add and edit in a dialog window: New, Update and a double-click on the list all open the same form
+- A mistake is explained right under the field it is in, and what you typed stays
 
 **Employee Functions**
 - Secure login (salted password hashes) and password change
@@ -51,7 +53,7 @@ The system supports role-based access for admins and employees, providing a cent
 | Category | Details |
 | --- | --- |
 | Language | Visual Basic .NET |
-| UI | Windows Forms |
+| UI | Windows Forms, with [Sash.UI](https://github.com/nncast/sash/tree/main/ui) fields and buttons |
 | Framework | .NET Framework 4.8.1 |
 | Database | MySQL / MariaDB (XAMPP or WAMP) — database `dbemployee` |
 | Driver | MySql.Data (MySQL Connector/NET) |
@@ -66,6 +68,7 @@ The system supports role-based access for admins and employees, providing a cent
 | XAMPP or WAMP (for MySQL) | [XAMPP](https://www.apachefriends.org/index.html) · [WAMP](https://www.wampserver.com/en/) |
 | SQLYog or any MySQL client | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
+| Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
 
 ## Setup and run instructions
 
