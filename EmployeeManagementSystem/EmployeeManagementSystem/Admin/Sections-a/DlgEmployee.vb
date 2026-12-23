@@ -1,14 +1,14 @@
-﻿' Adding and editing an employee both happen here, along with their login.
+﻿Imports Sash.UI.Controls
+
+' Adding and editing an employee both happen here, along with their login.
 ' The caller sets RecordID -- 0 to add, an employee id to edit -- and reads the
 ' DialogResult: OK means the employee was written, anything else means nothing was.
 Public Class DlgEmployee
     ' 0 means a new employee.
     Public Property RecordID As Integer
 
-    Private ReadOnly passwordTip As New ToolTip()
-
     Private Sub DlgEmployee_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        passwordTip.SetToolTip(txtpassword, "New employees get a random temporary password. When updating, leave blank to keep the current password.")
+        txtpassword.HintText = If(RecordID > 0, "Blank keeps the current one", "A random temporary password")
         fillDepartments()
 
         If RecordID > 0 Then
@@ -69,7 +69,7 @@ Public Class DlgEmployee
         dtbdob.Value = CDate(row("dob"))
         txtsalary.Text = row("salary").ToString()
         txtusername.Text = row("username").ToString()
-        txtpassword.Clear()
+        txtpassword.Text = ""
         cmbrole.SelectedItem = row("role").ToString()
 
         cmbdept.SelectedValue = row("departmentid")
@@ -93,40 +93,30 @@ Public Class DlgEmployee
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtfname.Text.Trim() = "" Or txtlname.Text.Trim() = "" Or cmbsex.SelectedIndex = -1 Or
-           cmbmaritalstatus.SelectedIndex = -1 Or cmbdept.SelectedIndex = -1 Or cmbposition.SelectedIndex = -1 Or
-           txtsalary.Text.Trim() = "" Or cmbrole.SelectedIndex = -1 Then
-            MsgBox("Please complete all selections: sex, marital status, department, position, and role.", MsgBoxStyle.Critical, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtfname, txtlname, cmbsex, cmbmaritalstatus, dtbdob, cmbdept, cmbposition, txtsalary, txtusername, cmbrole) Then Exit Sub
 
         Dim salary As Decimal
         If Not Decimal.TryParse(txtsalary.Text.Trim(), salary) OrElse salary < 0 Then
-            MsgBox("Salary must be a number (0 or more)!", MsgBoxStyle.Critical, "Validation Error")
+            txtsalary.Refuse("Enter a number, 0 or more")
             Exit Sub
         End If
 
-        If dtbdob.Value.Date >= Today Then
-            MsgBox("Date of birth must be in the past.", MsgBoxStyle.Critical, "Validation Error")
+        If dtbdob.Value.Value >= Today Then
+            dtbdob.Refuse("Date of birth must be in the past")
             Exit Sub
         End If
 
         Dim username As String = txtusername.Text.Trim()
         Dim password As String = txtpassword.Text.Trim()
 
-        If username = "" Then
-            MsgBox("Username is required!", MsgBoxStyle.Critical, "Validation Error")
-            Exit Sub
-        End If
-
         Dim hasLogin As Boolean = RecordID > 0 AndAlso
             CInt(GetValue("SELECT COUNT(*) FROM tbllogin WHERE employeeid = @id", P("@id", RecordID))) > 0
         If password = "" And Not hasLogin Then
-            MsgBox("A password is required for a new account.", MsgBoxStyle.Critical, "Validation Error")
+            txtpassword.Refuse("A new account needs a password")
             Exit Sub
         End If
         If password <> "" And password.Length < MinPasswordLength Then
-            MsgBox("Password must be at least " & MinPasswordLength & " characters.", MsgBoxStyle.Critical, "Validation Error")
+            txtpassword.Refuse("Use at least " & MinPasswordLength & " characters")
             Exit Sub
         End If
 
@@ -137,7 +127,7 @@ Public Class DlgEmployee
             .LastName = txtlname.Text.Trim(),
             .Sex = cmbsex.SelectedItem.ToString(),
             .MaritalStatus = cmbmaritalstatus.SelectedItem.ToString(),
-            .DateOfBirth = dtbdob.Value,
+            .DateOfBirth = dtbdob.Value.Value,
             .PositionID = CInt(cmbposition.SelectedValue),
             .DepartmentID = CInt(cmbdept.SelectedValue),
             .Salary = salary,

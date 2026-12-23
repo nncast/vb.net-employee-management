@@ -27,17 +27,14 @@ Partial Class DlgLeaveReview
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txtreason = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.dtpdatefrom = New System.Windows.Forms.DateTimePicker()
-        Me.dtpdateto = New System.Windows.Forms.DateTimePicker()
+        Me.txtreason = New Sash.UI.Controls.SashTextBox()
+        Me.dtpdatefrom = New Sash.UI.Controls.SashDateBox()
+        Me.dtpdateto = New Sash.UI.Controls.SashDateBox()
         Me.ShapeContainer3 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnreject = New System.Windows.Forms.Button()
-        Me.btnapprove = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnreject = New Sash.UI.Controls.SashButton()
+        Me.btnapprove = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.pnlinput.SuspendLayout()
@@ -90,10 +87,7 @@ Partial Class DlgLeaveReview
         'pnlinput
         '
         Me.pnlinput.BackColor = System.Drawing.Color.White
-        Me.pnlinput.Controls.Add(Me.Label3)
-        Me.pnlinput.Controls.Add(Me.Label2)
         Me.pnlinput.Controls.Add(Me.txtreason)
-        Me.pnlinput.Controls.Add(Me.Label5)
         Me.pnlinput.Controls.Add(Me.dtpdatefrom)
         Me.pnlinput.Controls.Add(Me.dtpdateto)
         Me.pnlinput.Location = New System.Drawing.Point(11, 16)
@@ -101,62 +95,32 @@ Partial Class DlgLeaveReview
         Me.pnlinput.Size = New System.Drawing.Size(553, 269)
         Me.pnlinput.TabIndex = 29
         '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(260, 9)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(74, 28)
-        Me.Label3.TabIndex = 30
-        Me.Label3.Text = "Reason:"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(12, 102)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(82, 28)
-        Me.Label2.TabIndex = 29
-        Me.Label2.Text = "Date To:"
-        '
         'txtreason
         '
-        Me.txtreason.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtreason.Location = New System.Drawing.Point(265, 40)
+        Me.txtreason.LabelText = "Reason"
+        Me.txtreason.Location = New System.Drawing.Point(14, 107)
         Me.txtreason.Multiline = True
         Me.txtreason.Name = "txtreason"
-        Me.txtreason.Size = New System.Drawing.Size(274, 218)
-        Me.txtreason.TabIndex = 3
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(12, 9)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(108, 28)
-        Me.Label5.TabIndex = 28
-        Me.Label5.Text = "Date From:"
+        Me.txtreason.Size = New System.Drawing.Size(528, 154)
+        Me.txtreason.TabIndex = 2
         '
         'dtpdatefrom
         '
-        Me.dtpdatefrom.CustomFormat = "MMMM d, yyyy"
-        Me.dtpdatefrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpdatefrom.Location = New System.Drawing.Point(17, 40)
+        Me.dtpdatefrom.Format = "MMM d, yyyy"
+        Me.dtpdatefrom.LabelText = "From"
+        Me.dtpdatefrom.Location = New System.Drawing.Point(14, 9)
         Me.dtpdatefrom.Name = "dtpdatefrom"
-        Me.dtpdatefrom.Size = New System.Drawing.Size(240, 34)
-        Me.dtpdatefrom.TabIndex = 1
+        Me.dtpdatefrom.Size = New System.Drawing.Size(256, 90)
+        Me.dtpdatefrom.TabIndex = 0
         '
         'dtpdateto
         '
-        Me.dtpdateto.CustomFormat = "MMMM d, yyyy"
-        Me.dtpdateto.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpdateto.Location = New System.Drawing.Point(17, 133)
+        Me.dtpdateto.Format = "MMM d, yyyy"
+        Me.dtpdateto.LabelText = "To"
+        Me.dtpdateto.Location = New System.Drawing.Point(286, 9)
         Me.dtpdateto.Name = "dtpdateto"
-        Me.dtpdateto.Size = New System.Drawing.Size(240, 34)
-        Me.dtpdateto.TabIndex = 2
+        Me.dtpdateto.Size = New System.Drawing.Size(256, 90)
+        Me.dtpdateto.TabIndex = 1
         '
         'ShapeContainer3
         '
@@ -180,44 +144,31 @@ Partial Class DlgLeaveReview
         'btnreject
         '
         Me.btnreject.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnreject.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnreject.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnreject.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnreject.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
-        Me.btnreject.Location = New System.Drawing.Point(331, 374)
+        Me.btnreject.Location = New System.Drawing.Point(321, 374)
         Me.btnreject.Name = "btnreject"
         Me.btnreject.Size = New System.Drawing.Size(129, 45)
         Me.btnreject.TabIndex = 5
         Me.btnreject.Text = "Reject"
-        Me.btnreject.UseVisualStyleBackColor = False
+        Me.btnreject.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnapprove
         '
         Me.btnapprove.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnapprove.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnapprove.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnapprove.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnapprove.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnapprove.Location = New System.Drawing.Point(462, 374)
         Me.btnapprove.Name = "btnapprove"
         Me.btnapprove.Size = New System.Drawing.Size(129, 45)
         Me.btnapprove.TabIndex = 4
         Me.btnapprove.Text = "Approve"
-        Me.btnapprove.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
-        Me.btncancel.Location = New System.Drawing.Point(200, 374)
+        Me.btncancel.Location = New System.Drawing.Point(180, 374)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(129, 45)
         Me.btncancel.TabIndex = 38
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgLeaveReview
         '
@@ -258,15 +209,12 @@ Partial Class DlgLeaveReview
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel3 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents txtreason As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents dtpdatefrom As System.Windows.Forms.DateTimePicker
-    Friend WithEvents dtpdateto As System.Windows.Forms.DateTimePicker
+    Friend WithEvents txtreason As Sash.UI.Controls.SashTextBox
+    Friend WithEvents dtpdatefrom As Sash.UI.Controls.SashDateBox
+    Friend WithEvents dtpdateto As Sash.UI.Controls.SashDateBox
     Friend WithEvents ShapeContainer3 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnreject As System.Windows.Forms.Button
-    Friend WithEvents btnapprove As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnreject As Sash.UI.Controls.SashButton
+    Friend WithEvents btnapprove As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class

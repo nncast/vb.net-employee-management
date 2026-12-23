@@ -27,17 +27,11 @@ Partial Class DlgPayroll
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txttax = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtallowance = New System.Windows.Forms.TextBox()
-        Me.txtsalary = New System.Windows.Forms.TextBox()
-        Me.txtempid = New System.Windows.Forms.TextBox()
-        Me.dtppaymentdate = New System.Windows.Forms.DateTimePicker()
+        Me.txttax = New Sash.UI.Controls.SashTextBox()
+        Me.txtallowance = New Sash.UI.Controls.SashTextBox()
+        Me.txtsalary = New Sash.UI.Controls.SashTextBox()
+        Me.txtempid = New Sash.UI.Controls.SashTextBox()
+        Me.dtppaymentdate = New Sash.UI.Controls.SashDateBox()
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -50,13 +44,12 @@ Partial Class DlgPayroll
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.btnsave = New System.Windows.Forms.Button()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel2.SuspendLayout()
-        Me.Panel4.SuspendLayout()
 
         Me.SuspendLayout()
         '
@@ -105,120 +98,59 @@ Partial Class DlgPayroll
         '
         'pnlinput
         '
-        Me.pnlinput.Controls.Add(Me.Panel4)
+        Me.pnlinput.Controls.Add(Me.txttax)
+        Me.pnlinput.Controls.Add(Me.txtallowance)
+        Me.pnlinput.Controls.Add(Me.txtsalary)
+        Me.pnlinput.Controls.Add(Me.dtppaymentdate)
+        Me.pnlinput.Controls.Add(Me.txtempid)
         Me.pnlinput.Controls.Add(Me.ShapeContainer2)
         Me.pnlinput.Location = New System.Drawing.Point(445, 3)
         Me.pnlinput.Name = "pnlinput"
         Me.pnlinput.Size = New System.Drawing.Size(652, 298)
         Me.pnlinput.TabIndex = 17
         '
-        'Panel4
-        '
-        Me.Panel4.BackColor = System.Drawing.Color.White
-        Me.Panel4.Controls.Add(Me.Label5)
-        Me.Panel4.Controls.Add(Me.Label4)
-        Me.Panel4.Controls.Add(Me.Label3)
-        Me.Panel4.Controls.Add(Me.Label2)
-        Me.Panel4.Controls.Add(Me.txttax)
-        Me.Panel4.Controls.Add(Me.Label1)
-        Me.Panel4.Controls.Add(Me.txtallowance)
-        Me.Panel4.Controls.Add(Me.txtsalary)
-        Me.Panel4.Controls.Add(Me.txtempid)
-        Me.Panel4.Controls.Add(Me.dtppaymentdate)
-        Me.Panel4.Location = New System.Drawing.Point(24, 12)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(612, 269)
-        Me.Panel4.TabIndex = 24
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(23, 143)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(117, 28)
-        Me.Label5.TabIndex = 27
-        Me.Label5.Text = "Basic Salary:"
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(418, 143)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(43, 28)
-        Me.Label4.TabIndex = 26
-        Me.Label4.Text = "Tax:"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(217, 143)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(105, 28)
-        Me.Label3.TabIndex = 25
-        Me.Label3.Text = "Allowance:"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(184, 35)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(57, 28)
-        Me.Label2.TabIndex = 24
-        Me.Label2.Text = "Date:"
-        '
         'txttax
         '
-        Me.txttax.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txttax.Location = New System.Drawing.Point(422, 174)
+        Me.txttax.HintText = "Blank counts as 0"
+        Me.txttax.LabelText = "Tax"
+        Me.txttax.Location = New System.Drawing.Point(431, 154)
         Me.txttax.Name = "txttax"
-        Me.txttax.Size = New System.Drawing.Size(152, 34)
-        Me.txttax.TabIndex = 21
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(23, 37)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(126, 28)
-        Me.Label1.TabIndex = 23
-        Me.Label1.Text = "Employee ID:"
+        Me.txttax.Size = New System.Drawing.Size(176, 90)
+        Me.txttax.TabIndex = 4
         '
         'txtallowance
         '
-        Me.txtallowance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtallowance.Location = New System.Drawing.Point(222, 174)
+        Me.txtallowance.HintText = "Blank counts as 0"
+        Me.txtallowance.LabelText = "Allowance"
+        Me.txtallowance.Location = New System.Drawing.Point(239, 154)
         Me.txtallowance.Name = "txtallowance"
-        Me.txtallowance.Size = New System.Drawing.Size(152, 34)
-        Me.txtallowance.TabIndex = 22
+        Me.txtallowance.Size = New System.Drawing.Size(176, 90)
+        Me.txtallowance.TabIndex = 3
         '
         'txtsalary
         '
-        Me.txtsalary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtsalary.Location = New System.Drawing.Point(28, 174)
+        Me.txtsalary.LabelText = "Basic salary"
+        Me.txtsalary.Location = New System.Drawing.Point(47, 154)
         Me.txtsalary.Name = "txtsalary"
-        Me.txtsalary.Size = New System.Drawing.Size(152, 34)
-        Me.txtsalary.TabIndex = 20
+        Me.txtsalary.Size = New System.Drawing.Size(176, 90)
+        Me.txtsalary.TabIndex = 2
         '
         'txtempid
         '
-        Me.txtempid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtempid.Enabled = False
-        Me.txtempid.Location = New System.Drawing.Point(28, 68)
+        Me.txtempid.LabelText = "Employee ID"
+        Me.txtempid.Location = New System.Drawing.Point(47, 44)
         Me.txtempid.Name = "txtempid"
-        Me.txtempid.Size = New System.Drawing.Size(86, 34)
-        Me.txtempid.TabIndex = 18
+        Me.txtempid.Size = New System.Drawing.Size(176, 90)
+        Me.txtempid.TabIndex = 0
         '
         'dtppaymentdate
         '
-        Me.dtppaymentdate.Location = New System.Drawing.Point(189, 66)
+        Me.dtppaymentdate.LabelText = "Date"
+        Me.dtppaymentdate.Location = New System.Drawing.Point(239, 44)
         Me.dtppaymentdate.Name = "dtppaymentdate"
-        Me.dtppaymentdate.Size = New System.Drawing.Size(385, 34)
-        Me.dtppaymentdate.TabIndex = 19
+        Me.dtppaymentdate.Size = New System.Drawing.Size(368, 90)
+        Me.dtppaymentdate.TabIndex = 1
         '
         'ShapeContainer2
         '
@@ -324,30 +256,21 @@ Partial Class DlgPayroll
         'btncancel
         '
         Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btncancel.Location = New System.Drawing.Point(832, 383)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(129, 45)
         Me.btncancel.TabIndex = 30
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnsave
         '
         Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnsave.Location = New System.Drawing.Point(977, 383)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(129, 45)
         Me.btnsave.TabIndex = 31
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'DlgPayroll
         '
@@ -379,8 +302,6 @@ Partial Class DlgPayroll
         Me.pnlinput.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
-        Me.Panel4.ResumeLayout(False)
-        Me.Panel4.PerformLayout()
 
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -391,17 +312,11 @@ Partial Class DlgPayroll
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents txttax As System.Windows.Forms.TextBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtallowance As System.Windows.Forms.TextBox
-    Friend WithEvents txtsalary As System.Windows.Forms.TextBox
-    Friend WithEvents txtempid As System.Windows.Forms.TextBox
-    Friend WithEvents dtppaymentdate As System.Windows.Forms.DateTimePicker
+    Friend WithEvents txttax As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtallowance As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtsalary As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtempid As Sash.UI.Controls.SashTextBox
+    Friend WithEvents dtppaymentdate As Sash.UI.Controls.SashDateBox
     Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
@@ -414,6 +329,6 @@ Partial Class DlgPayroll
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents btnsave As System.Windows.Forms.Button
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
 End Class

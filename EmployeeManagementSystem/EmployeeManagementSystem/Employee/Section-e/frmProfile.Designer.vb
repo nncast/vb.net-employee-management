@@ -24,14 +24,11 @@ Partial Class frmProfile
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.txtnewpass2 = New System.Windows.Forms.TextBox()
-        Me.txtnewpass = New System.Windows.Forms.TextBox()
-        Me.txtoldpass = New System.Windows.Forms.TextBox()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.txtnewpass2 = New Sash.UI.Controls.SashTextBox()
+        Me.txtnewpass = New Sash.UI.Controls.SashTextBox()
+        Me.txtoldpass = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel1.SuspendLayout()
@@ -50,9 +47,6 @@ Partial Class frmProfile
         'Panel2
         '
         Me.Panel2.BackColor = System.Drawing.Color.White
-        Me.Panel2.Controls.Add(Me.Label4)
-        Me.Panel2.Controls.Add(Me.Label3)
-        Me.Panel2.Controls.Add(Me.Label2)
         Me.Panel2.Controls.Add(Me.Label1)
         Me.Panel2.Controls.Add(Me.btnsave)
         Me.Panel2.Controls.Add(Me.txtnewpass2)
@@ -62,36 +56,6 @@ Partial Class frmProfile
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(583, 466)
         Me.Panel2.TabIndex = 1
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(24, 289)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(158, 28)
-        Me.Label4.TabIndex = 6
-        Me.Label4.Text = "Repeat Password"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(24, 202)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(137, 28)
-        Me.Label3.TabIndex = 5
-        Me.Label3.Text = "New Password"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(24, 118)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(163, 28)
-        Me.Label2.TabIndex = 4
-        Me.Label2.Text = "Current Password"
         '
         'Label1
         '
@@ -105,41 +69,36 @@ Partial Class frmProfile
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
-        Me.btnsave.Location = New System.Drawing.Point(29, 376)
+        Me.btnsave.Location = New System.Drawing.Point(29, 390)
         Me.btnsave.Name = "btnsave"
-        Me.btnsave.Size = New System.Drawing.Size(203, 41)
+        Me.btnsave.Size = New System.Drawing.Size(203, 45)
         Me.btnsave.TabIndex = 3
         Me.btnsave.Text = "Save Changes"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'txtnewpass2
         '
-        Me.txtnewpass2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtnewpass2.Location = New System.Drawing.Point(29, 320)
+        Me.txtnewpass2.LabelText = "Repeat new password"
+        Me.txtnewpass2.Location = New System.Drawing.Point(29, 280)
         Me.txtnewpass2.Name = "txtnewpass2"
-        Me.txtnewpass2.Size = New System.Drawing.Size(496, 34)
+        Me.txtnewpass2.Size = New System.Drawing.Size(496, 90)
         Me.txtnewpass2.TabIndex = 2
         Me.txtnewpass2.UseSystemPasswordChar = True
         '
         'txtnewpass
         '
-        Me.txtnewpass.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtnewpass.Location = New System.Drawing.Point(29, 233)
+        Me.txtnewpass.LabelText = "New password"
+        Me.txtnewpass.Location = New System.Drawing.Point(29, 182)
         Me.txtnewpass.Name = "txtnewpass"
-        Me.txtnewpass.Size = New System.Drawing.Size(496, 34)
+        Me.txtnewpass.Size = New System.Drawing.Size(496, 90)
         Me.txtnewpass.TabIndex = 1
         Me.txtnewpass.UseSystemPasswordChar = True
         '
         'txtoldpass
         '
-        Me.txtoldpass.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtoldpass.Location = New System.Drawing.Point(29, 149)
+        Me.txtoldpass.LabelText = "Current password"
+        Me.txtoldpass.Location = New System.Drawing.Point(29, 84)
         Me.txtoldpass.Name = "txtoldpass"
-        Me.txtoldpass.Size = New System.Drawing.Size(496, 34)
+        Me.txtoldpass.Size = New System.Drawing.Size(496, 90)
         Me.txtoldpass.TabIndex = 0
         Me.txtoldpass.UseSystemPasswordChar = True
         '
@@ -185,12 +144,9 @@ Partial Class frmProfile
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents txtnewpass2 As System.Windows.Forms.TextBox
-    Friend WithEvents txtnewpass As System.Windows.Forms.TextBox
-    Friend WithEvents txtoldpass As System.Windows.Forms.TextBox
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents txtnewpass2 As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtnewpass As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtoldpass As Sash.UI.Controls.SashTextBox
     Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
 End Class

@@ -1,4 +1,6 @@
-﻿' Adding and editing a payroll record both happen here, with the employee
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a payroll record both happen here, with the employee
 ' picker beside the fields. The caller sets RecordID -- 0 to add, a record id
 ' to edit -- and reads the DialogResult: OK means the record was written.
 Public Class DlgPayroll
@@ -84,33 +86,35 @@ Public Class DlgPayroll
         fillEmployeeList()
     End Sub
 
-    Private Function TryReadAmount(box As TextBox, label As String, ByRef value As Decimal) As Boolean
+    Private Function TryReadAmount(box As SashTextBox, ByRef value As Decimal) As Boolean
         Dim raw As String = box.Text.Trim()
         If raw = "" Then value = 0 : Return True
         If Decimal.TryParse(raw, value) AndAlso value >= 0 Then Return True
-        MsgBox(label & " must be a number (0 or more).", MsgBoxStyle.Exclamation)
+        box.Refuse("Must be 0 or more")
         Return False
     End Function
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If txtempid.Text.Trim() = "" Then
-            MsgBox("Please select an employee.", MsgBoxStyle.Exclamation)
+            txtempid.Refuse("Pick from the list")
             Exit Sub
         End If
 
         Dim empid As Integer
         If Not Integer.TryParse(txtempid.Text.Trim(), empid) Then
-            MsgBox("Employee ID " & txtempid.Text.Trim() & " was not found. Pick an employee from the list.", MsgBoxStyle.Exclamation)
+            txtempid.Refuse("No such employee")
             Exit Sub
         End If
 
+        If Not SashField.AllFilled(dtppaymentdate) Then Exit Sub
+
         Dim salary, allowance, tax As Decimal
-        If Not TryReadAmount(txtsalary, "Salary", salary) Then Exit Sub
-        If Not TryReadAmount(txtallowance, "Allowance", allowance) Then Exit Sub
-        If Not TryReadAmount(txttax, "Tax", tax) Then Exit Sub
+        If Not TryReadAmount(txtsalary, salary) Then Exit Sub
+        If Not TryReadAmount(txtallowance, allowance) Then Exit Sub
+        If Not TryReadAmount(txttax, tax) Then Exit Sub
 
         Try
-            RecordsLogic.SavePayroll(RecordID, empid, dtppaymentdate.Value, salary, allowance, tax)
+            RecordsLogic.SavePayroll(RecordID, empid, dtppaymentdate.Value.Value, salary, allowance, tax)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Exclamation)
             Exit Sub

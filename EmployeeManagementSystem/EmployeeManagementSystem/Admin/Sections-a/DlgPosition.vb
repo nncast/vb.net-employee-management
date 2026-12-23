@@ -1,4 +1,6 @@
-﻿' Adding and editing a position both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a position both happen here. The caller sets RecordID --
 ' 0 to add, a position id to edit -- and reads the DialogResult: OK means the
 ' position was written, anything else means nothing was.
 Public Class DlgPosition
@@ -44,10 +46,7 @@ Public Class DlgPosition
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtposition.Text.Trim = "" Or cmbdept.SelectedIndex = -1 Then
-            MsgBox("Please complete the required fields.", MsgBoxStyle.Information, "Validation")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(cmbdept, txtposition) Then Exit Sub
 
         Try
             RecordsLogic.SavePosition(RecordID, txtposition.Text.Trim, CInt(cmbdept.SelectedValue))

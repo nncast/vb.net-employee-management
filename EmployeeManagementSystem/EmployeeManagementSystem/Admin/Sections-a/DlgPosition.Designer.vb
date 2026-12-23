@@ -25,19 +25,15 @@ Partial Class DlgPosition
         Me.pnlheader = New System.Windows.Forms.Panel()
         Me.lbltitle = New System.Windows.Forms.Label()
         Me.lblrecordid = New System.Windows.Forms.Label()
-        Me.btnsave = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.cmbdept = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtposition = New System.Windows.Forms.TextBox()
+        Me.cmbdept = New Sash.UI.Controls.SashComboBox()
+        Me.txtposition = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.pnlinput.SuspendLayout()
-        Me.Panel3.SuspendLayout()
 
         Me.SuspendLayout()
         '
@@ -77,72 +73,36 @@ Partial Class DlgPosition
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnsave.Location = New System.Drawing.Point(255, 285)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(129, 45)
         Me.btnsave.TabIndex = 25
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'pnlinput
         '
-        Me.pnlinput.Controls.Add(Me.Panel3)
+        Me.pnlinput.Controls.Add(Me.txtposition)
+        Me.pnlinput.Controls.Add(Me.cmbdept)
         Me.pnlinput.Controls.Add(Me.ShapeContainer1)
         Me.pnlinput.Location = New System.Drawing.Point(0, 56)
         Me.pnlinput.Name = "pnlinput"
         Me.pnlinput.Size = New System.Drawing.Size(400, 215)
         Me.pnlinput.TabIndex = 20
         '
-        'Panel3
-        '
-        Me.Panel3.BackColor = System.Drawing.Color.White
-        Me.Panel3.Controls.Add(Me.Label3)
-        Me.Panel3.Controls.Add(Me.cmbdept)
-        Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Controls.Add(Me.txtposition)
-        Me.Panel3.Location = New System.Drawing.Point(29, 16)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(336, 185)
-        Me.Panel3.TabIndex = 3
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(19, 10)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(178, 28)
-        Me.Label3.TabIndex = 4
-        Me.Label3.Text = "Department Name:"
-        '
         'cmbdept
         '
-        Me.cmbdept.FormattingEnabled = True
-        Me.cmbdept.Location = New System.Drawing.Point(24, 41)
+        Me.cmbdept.LabelText = "Department"
+        Me.cmbdept.Location = New System.Drawing.Point(49, 14)
         Me.cmbdept.Name = "cmbdept"
-        Me.cmbdept.Size = New System.Drawing.Size(227, 36)
-        Me.cmbdept.TabIndex = 3
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(19, 96)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(143, 28)
-        Me.Label1.TabIndex = 2
-        Me.Label1.Text = "Position Name:"
+        Me.cmbdept.Size = New System.Drawing.Size(302, 90)
+        Me.cmbdept.TabIndex = 0
         '
         'txtposition
         '
-        Me.txtposition.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtposition.Location = New System.Drawing.Point(24, 127)
+        Me.txtposition.LabelText = "Position"
+        Me.txtposition.Location = New System.Drawing.Point(49, 110)
         Me.txtposition.Name = "txtposition"
-        Me.txtposition.Size = New System.Drawing.Size(227, 34)
+        Me.txtposition.Size = New System.Drawing.Size(302, 90)
         Me.txtposition.TabIndex = 1
         '
         'ShapeContainer1
@@ -166,16 +126,12 @@ Partial Class DlgPosition
         '
         'btncancel
         '
-        Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btncancel.Location = New System.Drawing.Point(110, 285)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(129, 45)
         Me.btncancel.TabIndex = 24
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgPosition
         '
@@ -203,8 +159,6 @@ Partial Class DlgPosition
         Me.pnlheader.PerformLayout()
         Me.pnlinput.ResumeLayout(False)
         Me.pnlinput.PerformLayout()
-        Me.Panel3.ResumeLayout(False)
-        Me.Panel3.PerformLayout()
 
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -213,14 +167,11 @@ Partial Class DlgPosition
     Friend WithEvents pnlheader As System.Windows.Forms.Panel
     Friend WithEvents lbltitle As System.Windows.Forms.Label
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
-    Friend WithEvents btnsave As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents cmbdept As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtposition As System.Windows.Forms.TextBox
+    Friend WithEvents cmbdept As Sash.UI.Controls.SashComboBox
+    Friend WithEvents txtposition As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class

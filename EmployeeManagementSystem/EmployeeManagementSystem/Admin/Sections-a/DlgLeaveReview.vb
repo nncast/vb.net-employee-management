@@ -1,4 +1,6 @@
-﻿' Reviewing one pending leave request. The caller sets RecordID to the request
+﻿Imports Sash.UI.Controls
+
+' Reviewing one pending leave request. The caller sets RecordID to the request
 ' it picked and reads the DialogResult: OK means the request was approved or
 ' rejected and the list behind needs refilling.
 '
@@ -36,9 +38,11 @@ Public Class DlgLeaveReview
     End Sub
 
     Private Sub btnapprove_Click(sender As Object, e As EventArgs) Handles btnapprove.Click
+        If Not SashField.AllFilled(dtpdatefrom, dtpdateto) Then Exit Sub
+
         Dim marked As Integer
         Try
-            marked = LeaveLogic.ApproveLeave(RecordID, dtpdatefrom.Value.Date, dtpdateto.Value.Date)
+            marked = LeaveLogic.ApproveLeave(RecordID, dtpdatefrom.Value.Value, dtpdateto.Value.Value)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Approved")
             ' The list behind is refilled either way: the request may have moved on.
