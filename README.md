@@ -18,7 +18,7 @@
 **PeopleSphere** is a desktop-based employee management system built with **VB.NET** for managing employee records, attendance, department assignments, and payroll.
 The system supports role-based access for admins and employees, providing a centralized platform for day-to-day HR operations.
 
-> **Current version: v0.7.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-employee-management/releases) for what changed in each version.
+> **Current version: v0.7.0**. New fields and buttons that explain missing and wrong values right under the field. See [Releases](https://github.com/nncast/vb.net-employee-management/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/login.png" width="400" alt="The login window"/>
@@ -40,7 +40,7 @@ The system supports role-based access for admins and employees, providing a cent
 - Sidebar grouped into sections with icons, marking the section you have open
 - Activity log of every save, edit and delete, with the employee who did it
 - Add and edit in a dialog window: New, Update and a double-click on the list all open the same form
-- A mistake is explained right under the field it is in, and what you typed stays
+- Missing and wrong values are explained right under their field, and what you typed stays
 
 **Employee Functions**
 - Secure login (salted password hashes) and password change
