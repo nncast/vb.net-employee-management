@@ -22,9 +22,9 @@ Partial Class frmEmployee
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btndelete = New System.Windows.Forms.Button()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.Label12 = New System.Windows.Forms.Label()
         Me.lvemployee = New System.Windows.Forms.ListView()
@@ -50,47 +50,31 @@ Partial Class frmEmployee
         'btnnew
         '
         Me.btnnew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnnew.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnnew.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnnew.Location = New System.Drawing.Point(37, 24)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(129, 45)
         Me.btnnew.TabIndex = 1
         Me.btnnew.Text = "New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btnupdate
         '
         Me.btnupdate.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnupdate.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnupdate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnupdate.Location = New System.Drawing.Point(176, 24)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(129, 45)
         Me.btnupdate.TabIndex = 2
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btndelete
         '
         Me.btndelete.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btndelete.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btndelete.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btndelete.Location = New System.Drawing.Point(315, 24)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(129, 45)
         Me.btndelete.TabIndex = 3
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'Panel5
         '
@@ -243,9 +227,9 @@ Partial Class frmEmployee
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
     Friend WithEvents Panel5 As System.Windows.Forms.Panel
     Friend WithEvents lvemployee As System.Windows.Forms.ListView
     Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer

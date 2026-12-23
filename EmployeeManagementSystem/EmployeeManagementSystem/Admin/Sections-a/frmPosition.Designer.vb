@@ -32,9 +32,9 @@ Partial Class frmPosition
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnnew = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Panel2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel2.SuspendLayout()
@@ -137,42 +137,29 @@ Partial Class frmPosition
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btndelete.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btndelete.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btndelete.Location = New System.Drawing.Point(315, 24)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(129, 45)
         Me.btndelete.TabIndex = 23
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnnew.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnnew.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnnew.Location = New System.Drawing.Point(37, 24)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(129, 45)
         Me.btnnew.TabIndex = 21
         Me.btnnew.Text = "New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'btnupdate
         '
-        Me.btnupdate.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnupdate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnupdate.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnupdate.Location = New System.Drawing.Point(176, 24)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(129, 45)
         Me.btnupdate.TabIndex = 22
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'Label4
         '
@@ -218,9 +205,9 @@ End Sub
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label4 As System.Windows.Forms.Label
 End Class

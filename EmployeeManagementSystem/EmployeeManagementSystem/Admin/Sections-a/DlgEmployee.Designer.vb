@@ -27,41 +27,24 @@ Partial Class DlgEmployee
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.txtsalary = New System.Windows.Forms.TextBox()
-        Me.cmbposition = New System.Windows.Forms.ComboBox()
-        Me.cmbdept = New System.Windows.Forms.ComboBox()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.dtbdob = New System.Windows.Forms.DateTimePicker()
-        Me.txtlname = New System.Windows.Forms.TextBox()
-        Me.cmbmaritalstatus = New System.Windows.Forms.ComboBox()
-        Me.cmbsex = New System.Windows.Forms.ComboBox()
-        Me.txtfname = New System.Windows.Forms.TextBox()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.cmbrole = New System.Windows.Forms.ComboBox()
-        Me.txtpassword = New System.Windows.Forms.TextBox()
-        Me.txtusername = New System.Windows.Forms.TextBox()
+        Me.txtsalary = New Sash.UI.Controls.SashTextBox()
+        Me.cmbposition = New Sash.UI.Controls.SashComboBox()
+        Me.cmbdept = New Sash.UI.Controls.SashComboBox()
+        Me.dtbdob = New Sash.UI.Controls.SashDateBox()
+        Me.txtlname = New Sash.UI.Controls.SashTextBox()
+        Me.cmbmaritalstatus = New Sash.UI.Controls.SashComboBox()
+        Me.cmbsex = New Sash.UI.Controls.SashComboBox()
+        Me.txtfname = New Sash.UI.Controls.SashTextBox()
+        Me.cmbrole = New Sash.UI.Controls.SashComboBox()
+        Me.txtpassword = New Sash.UI.Controls.SashTextBox()
+        Me.txtusername = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btncancel = New System.Windows.Forms.Button()
-        Me.btnsave = New System.Windows.Forms.Button()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
-        Me.Panel3.SuspendLayout()
-        Me.Panel2.SuspendLayout()
-        Me.Panel4.SuspendLayout()
 
         Me.SuspendLayout()
         '
@@ -111,259 +94,112 @@ Partial Class DlgEmployee
         'pnlinput
         '
         Me.pnlinput.BackColor = System.Drawing.Color.White
-        Me.pnlinput.Controls.Add(Me.Panel3)
-        Me.pnlinput.Controls.Add(Me.Panel2)
-        Me.pnlinput.Controls.Add(Me.Panel4)
+        Me.pnlinput.Controls.Add(Me.cmbrole)
+        Me.pnlinput.Controls.Add(Me.txtpassword)
+        Me.pnlinput.Controls.Add(Me.txtusername)
+        Me.pnlinput.Controls.Add(Me.txtsalary)
+        Me.pnlinput.Controls.Add(Me.cmbposition)
+        Me.pnlinput.Controls.Add(Me.cmbdept)
+        Me.pnlinput.Controls.Add(Me.dtbdob)
+        Me.pnlinput.Controls.Add(Me.cmbmaritalstatus)
+        Me.pnlinput.Controls.Add(Me.cmbsex)
+        Me.pnlinput.Controls.Add(Me.txtlname)
+        Me.pnlinput.Controls.Add(Me.txtfname)
         Me.pnlinput.Location = New System.Drawing.Point(24, 15)
         Me.pnlinput.Name = "pnlinput"
         Me.pnlinput.Size = New System.Drawing.Size(1083, 302)
         Me.pnlinput.TabIndex = 2
         '
-        'Panel3
-        '
-        Me.Panel3.BackColor = System.Drawing.Color.Transparent
-        Me.Panel3.Controls.Add(Me.Label8)
-        Me.Panel3.Controls.Add(Me.Label7)
-        Me.Panel3.Controls.Add(Me.Label6)
-        Me.Panel3.Controls.Add(Me.txtsalary)
-        Me.Panel3.Controls.Add(Me.cmbposition)
-        Me.Panel3.Controls.Add(Me.cmbdept)
-        Me.Panel3.Location = New System.Drawing.Point(465, 14)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(277, 296)
-        Me.Panel3.TabIndex = 2
-        '
-        'Label8
-        '
-        Me.Label8.AutoSize = True
-        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(29, 172)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(69, 28)
-        Me.Label8.TabIndex = 12
-        Me.Label8.Text = "Salary:"
-        '
-        'Label7
-        '
-        Me.Label7.AutoSize = True
-        Me.Label7.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label7.Location = New System.Drawing.Point(29, 89)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(86, 28)
-        Me.Label7.TabIndex = 11
-        Me.Label7.Text = "Position:"
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(29, 16)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(121, 28)
-        Me.Label6.TabIndex = 10
-        Me.Label6.Text = "Department:"
-        '
         'txtsalary
         '
-        Me.txtsalary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtsalary.Location = New System.Drawing.Point(34, 203)
+        Me.txtsalary.LabelText = "Salary"
+        Me.txtsalary.Location = New System.Drawing.Point(430, 202)
         Me.txtsalary.Name = "txtsalary"
-        Me.txtsalary.Size = New System.Drawing.Size(151, 34)
-        Me.txtsalary.TabIndex = 5
+        Me.txtsalary.Size = New System.Drawing.Size(280, 90)
+        Me.txtsalary.TabIndex = 7
         '
         'cmbposition
         '
-        Me.cmbposition.FormattingEnabled = True
-        Me.cmbposition.Location = New System.Drawing.Point(34, 120)
+        Me.cmbposition.LabelText = "Position"
+        Me.cmbposition.Location = New System.Drawing.Point(430, 104)
         Me.cmbposition.Name = "cmbposition"
-        Me.cmbposition.Size = New System.Drawing.Size(151, 36)
+        Me.cmbposition.Size = New System.Drawing.Size(280, 90)
         Me.cmbposition.TabIndex = 6
         '
         'cmbdept
         '
-        Me.cmbdept.FormattingEnabled = True
-        Me.cmbdept.Location = New System.Drawing.Point(34, 47)
+        Me.cmbdept.LabelText = "Department"
+        Me.cmbdept.Location = New System.Drawing.Point(430, 6)
         Me.cmbdept.Name = "cmbdept"
-        Me.cmbdept.Size = New System.Drawing.Size(151, 36)
+        Me.cmbdept.Size = New System.Drawing.Size(280, 90)
         Me.cmbdept.TabIndex = 5
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.Transparent
-        Me.Panel2.Controls.Add(Me.Label5)
-        Me.Panel2.Controls.Add(Me.Label4)
-        Me.Panel2.Controls.Add(Me.Label3)
-        Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Controls.Add(Me.Label1)
-        Me.Panel2.Controls.Add(Me.dtbdob)
-        Me.Panel2.Controls.Add(Me.txtlname)
-        Me.Panel2.Controls.Add(Me.cmbmaritalstatus)
-        Me.Panel2.Controls.Add(Me.cmbsex)
-        Me.Panel2.Controls.Add(Me.txtfname)
-        Me.Panel2.Location = New System.Drawing.Point(23, 14)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(414, 296)
-        Me.Panel2.TabIndex = 1
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(34, 172)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(126, 28)
-        Me.Label5.TabIndex = 9
-        Me.Label5.Text = "Date of Birth:"
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(203, 89)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(136, 28)
-        Me.Label4.TabIndex = 8
-        Me.Label4.Text = "Marital Status:"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(34, 89)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(51, 28)
-        Me.Label3.TabIndex = 7
-        Me.Label3.Text = "Sex :"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(203, 16)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(107, 28)
-        Me.Label2.TabIndex = 6
-        Me.Label2.Text = "Last Name:"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(34, 15)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(110, 28)
-        Me.Label1.TabIndex = 5
-        Me.Label1.Text = "First Name:"
         '
         'dtbdob
         '
-        Me.dtbdob.Location = New System.Drawing.Point(34, 203)
+        Me.dtbdob.LabelText = "Date of birth"
+        Me.dtbdob.Location = New System.Drawing.Point(34, 202)
         Me.dtbdob.Name = "dtbdob"
-        Me.dtbdob.Size = New System.Drawing.Size(325, 34)
+        Me.dtbdob.Size = New System.Drawing.Size(360, 90)
         Me.dtbdob.TabIndex = 4
         '
         'txtlname
         '
-        Me.txtlname.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtlname.Location = New System.Drawing.Point(208, 47)
+        Me.txtlname.LabelText = "Last name"
+        Me.txtlname.Location = New System.Drawing.Point(222, 6)
         Me.txtlname.Name = "txtlname"
-        Me.txtlname.Size = New System.Drawing.Size(151, 34)
+        Me.txtlname.Size = New System.Drawing.Size(172, 90)
         Me.txtlname.TabIndex = 1
         '
         'cmbmaritalstatus
         '
-        Me.cmbmaritalstatus.FormattingEnabled = True
         Me.cmbmaritalstatus.Items.AddRange(New Object() {"Single", "Married", "Widowed"})
-        Me.cmbmaritalstatus.Location = New System.Drawing.Point(208, 120)
+        Me.cmbmaritalstatus.LabelText = "Marital status"
+        Me.cmbmaritalstatus.Location = New System.Drawing.Point(222, 104)
         Me.cmbmaritalstatus.Name = "cmbmaritalstatus"
-        Me.cmbmaritalstatus.Size = New System.Drawing.Size(151, 36)
+        Me.cmbmaritalstatus.Size = New System.Drawing.Size(172, 90)
         Me.cmbmaritalstatus.TabIndex = 3
         '
         'cmbsex
         '
-        Me.cmbsex.FormattingEnabled = True
         Me.cmbsex.Items.AddRange(New Object() {"Male", "Female"})
-        Me.cmbsex.Location = New System.Drawing.Point(34, 120)
+        Me.cmbsex.LabelText = "Sex"
+        Me.cmbsex.Location = New System.Drawing.Point(34, 104)
         Me.cmbsex.Name = "cmbsex"
-        Me.cmbsex.Size = New System.Drawing.Size(151, 36)
+        Me.cmbsex.Size = New System.Drawing.Size(172, 90)
         Me.cmbsex.TabIndex = 2
         '
         'txtfname
         '
-        Me.txtfname.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtfname.Location = New System.Drawing.Point(34, 47)
+        Me.txtfname.LabelText = "First name"
+        Me.txtfname.Location = New System.Drawing.Point(34, 6)
         Me.txtfname.Name = "txtfname"
-        Me.txtfname.Size = New System.Drawing.Size(151, 34)
+        Me.txtfname.Size = New System.Drawing.Size(172, 90)
         Me.txtfname.TabIndex = 0
-        '
-        'Panel4
-        '
-        Me.Panel4.BackColor = System.Drawing.Color.Transparent
-        Me.Panel4.Controls.Add(Me.Label11)
-        Me.Panel4.Controls.Add(Me.Label10)
-        Me.Panel4.Controls.Add(Me.Label9)
-        Me.Panel4.Controls.Add(Me.cmbrole)
-        Me.Panel4.Controls.Add(Me.txtpassword)
-        Me.Panel4.Controls.Add(Me.txtusername)
-        Me.Panel4.Location = New System.Drawing.Point(759, 12)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(277, 296)
-        Me.Panel4.TabIndex = 7
-        '
-        'Label11
-        '
-        Me.Label11.AutoSize = True
-        Me.Label11.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label11.Location = New System.Drawing.Point(20, 170)
-        Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(54, 28)
-        Me.Label11.TabIndex = 15
-        Me.Label11.Text = "Role:"
-        '
-        'Label10
-        '
-        Me.Label10.AutoSize = True
-        Me.Label10.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label10.Location = New System.Drawing.Point(20, 89)
-        Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(97, 28)
-        Me.Label10.TabIndex = 14
-        Me.Label10.Text = "Password:"
-        '
-        'Label9
-        '
-        Me.Label9.AutoSize = True
-        Me.Label9.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label9.Location = New System.Drawing.Point(20, 18)
-        Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(103, 28)
-        Me.Label9.TabIndex = 13
-        Me.Label9.Text = "Username:"
         '
         'cmbrole
         '
-        Me.cmbrole.FormattingEnabled = True
         Me.cmbrole.Items.AddRange(New Object() {"Admin", "Employee"})
-        Me.cmbrole.Location = New System.Drawing.Point(25, 201)
+        Me.cmbrole.LabelText = "Role"
+        Me.cmbrole.Location = New System.Drawing.Point(746, 202)
         Me.cmbrole.Name = "cmbrole"
-        Me.cmbrole.Size = New System.Drawing.Size(201, 36)
-        Me.cmbrole.TabIndex = 7
+        Me.cmbrole.Size = New System.Drawing.Size(300, 90)
+        Me.cmbrole.TabIndex = 10
         '
         'txtpassword
         '
-        Me.txtpassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtpassword.Location = New System.Drawing.Point(25, 120)
+        Me.txtpassword.LabelText = "Password"
+        Me.txtpassword.Location = New System.Drawing.Point(746, 104)
         Me.txtpassword.Name = "txtpassword"
-        Me.txtpassword.Size = New System.Drawing.Size(201, 34)
-        Me.txtpassword.TabIndex = 8
+        Me.txtpassword.Size = New System.Drawing.Size(300, 90)
+        Me.txtpassword.TabIndex = 9
         '
         'txtusername
         '
-        Me.txtusername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtusername.Location = New System.Drawing.Point(25, 49)
+        Me.txtusername.LabelText = "Username"
+        Me.txtusername.Location = New System.Drawing.Point(746, 6)
         Me.txtusername.Name = "txtusername"
-        Me.txtusername.Size = New System.Drawing.Size(201, 34)
-        Me.txtusername.TabIndex = 7
+        Me.txtusername.Size = New System.Drawing.Size(300, 90)
+        Me.txtusername.TabIndex = 8
         '
         'ShapeContainer1
         '
@@ -389,32 +225,21 @@ Partial Class DlgEmployee
         'btncancel
         '
         Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btncancel.Location = New System.Drawing.Point(850, 407)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(129, 45)
         Me.btncancel.TabIndex = 4
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnsave
         '
         Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnsave.Location = New System.Drawing.Point(995, 407)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(129, 45)
         Me.btnsave.TabIndex = 5
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'DlgEmployee
         '
@@ -444,12 +269,6 @@ Partial Class DlgEmployee
         Me.Panel1.PerformLayout()
         Me.pnlinput.ResumeLayout(False)
         Me.pnlinput.PerformLayout()
-        Me.Panel3.ResumeLayout(False)
-        Me.Panel3.PerformLayout()
-        Me.Panel2.ResumeLayout(False)
-        Me.Panel2.PerformLayout()
-        Me.Panel4.ResumeLayout(False)
-        Me.Panel4.PerformLayout()
 
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -460,33 +279,19 @@ Partial Class DlgEmployee
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents txtsalary As System.Windows.Forms.TextBox
-    Friend WithEvents cmbposition As System.Windows.Forms.ComboBox
-    Friend WithEvents cmbdept As System.Windows.Forms.ComboBox
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents dtbdob As System.Windows.Forms.DateTimePicker
-    Friend WithEvents txtlname As System.Windows.Forms.TextBox
-    Friend WithEvents cmbmaritalstatus As System.Windows.Forms.ComboBox
-    Friend WithEvents cmbsex As System.Windows.Forms.ComboBox
-    Friend WithEvents txtfname As System.Windows.Forms.TextBox
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents cmbrole As System.Windows.Forms.ComboBox
-    Friend WithEvents txtpassword As System.Windows.Forms.TextBox
-    Friend WithEvents txtusername As System.Windows.Forms.TextBox
+    Friend WithEvents txtsalary As Sash.UI.Controls.SashTextBox
+    Friend WithEvents cmbposition As Sash.UI.Controls.SashComboBox
+    Friend WithEvents cmbdept As Sash.UI.Controls.SashComboBox
+    Friend WithEvents dtbdob As Sash.UI.Controls.SashDateBox
+    Friend WithEvents txtlname As Sash.UI.Controls.SashTextBox
+    Friend WithEvents cmbmaritalstatus As Sash.UI.Controls.SashComboBox
+    Friend WithEvents cmbsex As Sash.UI.Controls.SashComboBox
+    Friend WithEvents txtfname As Sash.UI.Controls.SashTextBox
+    Friend WithEvents cmbrole As Sash.UI.Controls.SashComboBox
+    Friend WithEvents txtpassword As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtusername As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btncancel As System.Windows.Forms.Button
-    Friend WithEvents btnsave As System.Windows.Forms.Button
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
 End Class

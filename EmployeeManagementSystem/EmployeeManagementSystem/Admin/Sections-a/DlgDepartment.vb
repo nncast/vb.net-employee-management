@@ -1,4 +1,6 @@
-﻿' Adding and editing a department both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a department both happen here. The caller sets RecordID --
 ' 0 to add, a department id to edit -- and reads the DialogResult: OK means the
 ' department was written, anything else means nothing was.
 Public Class DlgDepartment
@@ -33,10 +35,7 @@ Public Class DlgDepartment
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim deptname As String = txtdeptname.Text.Trim()
-        If deptname = "" Then
-            MsgBox("Department name is required!", MsgBoxStyle.Critical, "Validation Error")
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtdeptname) Then Exit Sub
 
         Try
             RecordsLogic.SaveDepartment(RecordID, deptname)

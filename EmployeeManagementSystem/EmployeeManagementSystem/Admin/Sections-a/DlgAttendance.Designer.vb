@@ -27,17 +27,11 @@ Partial Class DlgAttendance
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtempid = New System.Windows.Forms.TextBox()
-        Me.dtpdate = New System.Windows.Forms.DateTimePicker()
-        Me.dtptimeout = New System.Windows.Forms.DateTimePicker()
-        Me.dtptimein = New System.Windows.Forms.DateTimePicker()
-        Me.cmbstatus = New System.Windows.Forms.ComboBox()
+        Me.txtempid = New Sash.UI.Controls.SashTextBox()
+        Me.dtpdate = New Sash.UI.Controls.SashDateBox()
+        Me.dtptimeout = New Sash.UI.Controls.SashTimeBox()
+        Me.dtptimein = New Sash.UI.Controls.SashTimeBox()
+        Me.cmbstatus = New Sash.UI.Controls.SashComboBox()
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -50,13 +44,12 @@ Partial Class DlgAttendance
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
         Me.Panel2.SuspendLayout()
-        Me.Panel4.SuspendLayout()
 
         Me.SuspendLayout()
         '
@@ -105,122 +98,60 @@ Partial Class DlgAttendance
         '
         'pnlinput
         '
-        Me.pnlinput.Controls.Add(Me.Panel4)
+        Me.pnlinput.Controls.Add(Me.dtptimeout)
+        Me.pnlinput.Controls.Add(Me.dtptimein)
+        Me.pnlinput.Controls.Add(Me.dtpdate)
+        Me.pnlinput.Controls.Add(Me.cmbstatus)
+        Me.pnlinput.Controls.Add(Me.txtempid)
         Me.pnlinput.Controls.Add(Me.ShapeContainer2)
         Me.pnlinput.Location = New System.Drawing.Point(452, 3)
         Me.pnlinput.Name = "pnlinput"
         Me.pnlinput.Size = New System.Drawing.Size(645, 307)
         Me.pnlinput.TabIndex = 17
         '
-        'Panel4
-        '
-        Me.Panel4.BackColor = System.Drawing.Color.White
-        Me.Panel4.Controls.Add(Me.Label5)
-        Me.Panel4.Controls.Add(Me.Label4)
-        Me.Panel4.Controls.Add(Me.Label3)
-        Me.Panel4.Controls.Add(Me.Label2)
-        Me.Panel4.Controls.Add(Me.Label1)
-        Me.Panel4.Controls.Add(Me.txtempid)
-        Me.Panel4.Controls.Add(Me.dtpdate)
-        Me.Panel4.Controls.Add(Me.dtptimeout)
-        Me.Panel4.Controls.Add(Me.dtptimein)
-        Me.Panel4.Controls.Add(Me.cmbstatus)
-        Me.Panel4.Location = New System.Drawing.Point(18, 23)
-        Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(604, 267)
-        Me.Panel4.TabIndex = 26
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label5.Location = New System.Drawing.Point(418, 173)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(96, 28)
-        Me.Label5.TabIndex = 23
-        Me.Label5.Text = "Time Out:"
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label4.Location = New System.Drawing.Point(418, 91)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(79, 28)
-        Me.Label4.TabIndex = 22
-        Me.Label4.Text = "Time In:"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label3.Location = New System.Drawing.Point(23, 91)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(57, 28)
-        Me.Label3.TabIndex = 21
-        Me.Label3.Text = "Date:"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label2.Location = New System.Drawing.Point(178, 12)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(69, 28)
-        Me.Label2.TabIndex = 20
-        Me.Label2.Text = "Status:"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(109, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(111, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(23, 12)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(126, 28)
-        Me.Label1.TabIndex = 19
-        Me.Label1.Text = "Employee ID:"
-        '
         'txtempid
         '
-        Me.txtempid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtempid.Location = New System.Drawing.Point(28, 43)
+        Me.txtempid.LabelText = "Employee ID"
+        Me.txtempid.Location = New System.Drawing.Point(35, 48)
         Me.txtempid.Name = "txtempid"
-        Me.txtempid.Size = New System.Drawing.Size(101, 34)
-        Me.txtempid.TabIndex = 18
+        Me.txtempid.Size = New System.Drawing.Size(160, 90)
+        Me.txtempid.TabIndex = 0
         '
         'dtpdate
         '
-        Me.dtpdate.CalendarTitleBackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(218, Byte), Integer))
-        Me.dtpdate.CalendarTrailingForeColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(184, Byte), Integer), CType(CType(218, Byte), Integer))
-        Me.dtpdate.Location = New System.Drawing.Point(28, 122)
+        Me.dtpdate.LabelText = "Date"
+        Me.dtpdate.Location = New System.Drawing.Point(387, 48)
         Me.dtpdate.Name = "dtpdate"
-        Me.dtpdate.Size = New System.Drawing.Size(355, 34)
-        Me.dtpdate.TabIndex = 3
+        Me.dtpdate.Size = New System.Drawing.Size(232, 90)
+        Me.dtpdate.TabIndex = 2
         '
         'dtptimeout
         '
-        Me.dtptimeout.Format = System.Windows.Forms.DateTimePickerFormat.Time
-        Me.dtptimeout.Location = New System.Drawing.Point(419, 204)
+        Me.dtptimeout.Format = "T"
+        Me.dtptimeout.HintText = "Blank if still in"
+        Me.dtptimeout.LabelText = "Time out"
+        Me.dtptimeout.Location = New System.Drawing.Point(335, 150)
         Me.dtptimeout.Name = "dtptimeout"
-        Me.dtptimeout.Size = New System.Drawing.Size(168, 34)
-        Me.dtptimeout.TabIndex = 5
+        Me.dtptimeout.Size = New System.Drawing.Size(284, 90)
+        Me.dtptimeout.TabIndex = 4
         '
         'dtptimein
         '
-        Me.dtptimein.Format = System.Windows.Forms.DateTimePickerFormat.Time
-        Me.dtptimein.Location = New System.Drawing.Point(419, 122)
+        Me.dtptimein.Format = "T"
+        Me.dtptimein.LabelText = "Time in"
+        Me.dtptimein.Location = New System.Drawing.Point(35, 150)
         Me.dtptimein.Name = "dtptimein"
-        Me.dtptimein.Size = New System.Drawing.Size(168, 34)
-        Me.dtptimein.TabIndex = 4
+        Me.dtptimein.Size = New System.Drawing.Size(284, 90)
+        Me.dtptimein.TabIndex = 3
         '
         'cmbstatus
         '
-        Me.cmbstatus.FormattingEnabled = True
         Me.cmbstatus.Items.AddRange(New Object() {"Present", "Absent", "Late"})
-        Me.cmbstatus.Location = New System.Drawing.Point(183, 41)
+        Me.cmbstatus.LabelText = "Status"
+        Me.cmbstatus.Location = New System.Drawing.Point(211, 48)
         Me.cmbstatus.Name = "cmbstatus"
-        Me.cmbstatus.Size = New System.Drawing.Size(182, 36)
-        Me.cmbstatus.TabIndex = 2
+        Me.cmbstatus.Size = New System.Drawing.Size(160, 90)
+        Me.cmbstatus.TabIndex = 1
         '
         'ShapeContainer2
         '
@@ -329,30 +260,21 @@ Partial Class DlgAttendance
         'btnsave
         '
         Me.btnsave.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnsave.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnsave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btnsave.Location = New System.Drawing.Point(975, 386)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(129, 45)
         Me.btnsave.TabIndex = 22
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
         Me.btncancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btncancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(27, Byte), Integer), CType(CType(3, Byte), Integer), CType(CType(29, Byte), Integer))
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btncancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(250, Byte), Integer), CType(CType(244, Byte), Integer), CType(CType(228, Byte), Integer))
         Me.btncancel.Location = New System.Drawing.Point(830, 386)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(129, 45)
         Me.btncancel.TabIndex = 21
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgAttendance
         '
@@ -384,8 +306,6 @@ Partial Class DlgAttendance
         Me.pnlinput.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
-        Me.Panel4.ResumeLayout(False)
-        Me.Panel4.PerformLayout()
 
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -396,17 +316,11 @@ Partial Class DlgAttendance
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtempid As System.Windows.Forms.TextBox
-    Friend WithEvents dtpdate As System.Windows.Forms.DateTimePicker
-    Friend WithEvents dtptimeout As System.Windows.Forms.DateTimePicker
-    Friend WithEvents dtptimein As System.Windows.Forms.DateTimePicker
-    Friend WithEvents cmbstatus As System.Windows.Forms.ComboBox
+    Friend WithEvents txtempid As Sash.UI.Controls.SashTextBox
+    Friend WithEvents dtpdate As Sash.UI.Controls.SashDateBox
+    Friend WithEvents dtptimeout As Sash.UI.Controls.SashTimeBox
+    Friend WithEvents dtptimein As Sash.UI.Controls.SashTimeBox
+    Friend WithEvents cmbstatus As Sash.UI.Controls.SashComboBox
     Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel2 As System.Windows.Forms.Panel
@@ -419,6 +333,6 @@ Partial Class DlgAttendance
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class

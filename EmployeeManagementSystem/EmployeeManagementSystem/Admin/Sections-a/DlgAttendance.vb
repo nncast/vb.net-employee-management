@@ -1,4 +1,6 @@
-﻿' Adding and editing an attendance record both happen here, with the employee
+﻿Imports Sash.UI.Controls
+
+' Adding and editing an attendance record both happen here, with the employee
 ' picker beside the fields. The caller sets RecordID -- 0 to add, a record id
 ' to edit -- and reads the DialogResult: OK means the record was written.
 Public Class DlgAttendance
@@ -21,8 +23,8 @@ Public Class DlgAttendance
             lblrecordid.Text = "new"
             dtpdate.Value = Today
             cmbstatus.SelectedIndex = 1
-            dtptimein.Value = dtpdate.Value.Date.AddHours(7)
-            dtptimeout.Value = dtpdate.Value.Date
+            dtptimein.Value = New TimeSpan(7, 0, 0)
+            dtptimeout.Value = Nothing
         End If
 
         lvemp.Select()
@@ -66,8 +68,11 @@ Public Class DlgAttendance
         HighlightEmployee(txtempid.Text)
         dtpdate.Value = baseDate
         cmbstatus.Text = row("status").ToString()
-        dtptimein.Value = baseDate.Add(If(IsDBNull(row("timein")), TimeSpan.Zero, CType(row("timein"), TimeSpan)))
-        dtptimeout.Value = baseDate.Add(If(IsDBNull(row("timeout")), TimeSpan.Zero, CType(row("timeout"), TimeSpan)))
+        ' A time out of midnight is how the table says they have not left yet.
+        If dtptimein.Enabled Then
+            If Not IsDBNull(row("timein")) Then dtptimein.Value = CType(row("timein"), TimeSpan)
+            If Not IsDBNull(row("timeout")) AndAlso CType(row("timeout"), TimeSpan) <> TimeSpan.Zero Then dtptimeout.Value = CType(row("timeout"), TimeSpan)
+        End If
     End Sub
 
     ' Only Present and Late have times worth recording.
@@ -78,8 +83,8 @@ Public Class DlgAttendance
         Else
             dtptimein.Enabled = False
             dtptimeout.Enabled = False
-            dtptimein.Value = dtpdate.Value.Date
-            dtptimeout.Value = dtpdate.Value.Date
+            dtptimein.Value = Nothing
+            dtptimeout.Value = Nothing
         End If
     End Sub
 
@@ -104,15 +109,12 @@ Public Class DlgAttendance
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If txtempid.Text.Trim() = "" Or cmbstatus.Text.Trim() = "" Then
-            MsgBox("Employee and status are required!", MsgBoxStyle.Critical)
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(txtempid, cmbstatus, dtpdate) Then Exit Sub
 
         Dim empid As Integer
         If Not Integer.TryParse(txtempid.Text.Trim(), empid) OrElse
            CInt(GetValue("SELECT COUNT(*) FROM tblemployee WHERE id = @id", P("@id", empid))) = 0 Then
-            MsgBox("Employee ID " & txtempid.Text.Trim() & " was not found. Pick an employee from the list.", MsgBoxStyle.Critical)
+            txtempid.Refuse("No such employee")
             Exit Sub
         End If
 
@@ -122,15 +124,24 @@ Public Class DlgAttendance
             Exit Sub
         End If
 
-        Dim attendanceDate As Date = dtpdate.Value.Date
+        Dim attendanceDate As Date = dtpdate.Value.Value
         If attendanceDate > Today And status <> "On Leave" Then
-            MsgBox("Attendance can't be recorded for a future date.", MsgBoxStyle.Exclamation)
+            dtpdate.Refuse("This date is in the future")
             Exit Sub
         End If
 
         Dim hasTimes As Boolean = (status = "Present" Or status = "Late")
-        Dim timeIn As TimeSpan = If(hasTimes, dtptimein.Value.TimeOfDay, TimeSpan.Zero)
-        Dim timeOut As TimeSpan = If(hasTimes, dtptimeout.Value.TimeOfDay, TimeSpan.Zero)
+        If hasTimes Then
+            If Not SashField.AllFilled(dtptimein) Then Exit Sub
+            ' Time out may stay blank, but not half typed.
+            If Not dtptimeout.IsValid Then
+                dtptimeout.Focus()
+                Exit Sub
+            End If
+        End If
+
+        Dim timeIn As TimeSpan = If(dtptimein.Value, TimeSpan.Zero)
+        Dim timeOut As TimeSpan = If(dtptimeout.Value, TimeSpan.Zero)
         timeIn = New TimeSpan(timeIn.Hours, timeIn.Minutes, timeIn.Seconds)
         timeOut = New TimeSpan(timeOut.Hours, timeOut.Minutes, timeOut.Seconds)
 

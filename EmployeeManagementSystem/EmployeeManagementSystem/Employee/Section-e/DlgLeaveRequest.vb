@@ -1,4 +1,6 @@
-﻿' Filing and editing one of your own leave requests. The caller sets RecordID
+﻿Imports Sash.UI.Controls
+
+' Filing and editing one of your own leave requests. The caller sets RecordID
 ' -- 0 to file a new one, a request id to edit a pending one -- and reads the
 ' DialogResult: OK means the request was written.
 Public Class DlgLeaveRequest
@@ -15,8 +17,8 @@ Public Class DlgLeaveRequest
             Me.Text = "New leave request"
             lbltitle.Text = "New leave request"
             lblrecordid.Text = "new"
-            dtpdatefrom.Value = DateTime.Now
-            dtpdateto.Value = DateTime.Now
+            dtpdatefrom.Value = Today
+            dtpdateto.Value = Today
         End If
 
         dtpdatefrom.Select()
@@ -41,18 +43,14 @@ Public Class DlgLeaveRequest
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim reason As String = txtreason.Text.Trim()
-        If reason = "" Then
-            MsgBox("Please provide a reason for the leave request.", MsgBoxStyle.Exclamation, "Missing Information")
-            txtreason.Select()
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(dtpdatefrom, dtpdateto, txtreason) Then Exit Sub
 
         Try
             If RecordID > 0 Then
                 ' Only the employee's own request, and only while it is still pending.
-                LeaveLogic.UpdateLeaveRequest(RecordID, loggedinemployeeid, dtpdatefrom.Value.Date, dtpdateto.Value.Date, reason)
+                LeaveLogic.UpdateLeaveRequest(RecordID, loggedinemployeeid, dtpdatefrom.Value.Value, dtpdateto.Value.Value, reason)
             Else
-                LeaveLogic.RequestLeave(loggedinemployeeid, dtpdatefrom.Value.Date, dtpdateto.Value.Date, reason)
+                LeaveLogic.RequestLeave(loggedinemployeeid, dtpdatefrom.Value.Value, dtpdateto.Value.Value, reason)
             End If
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Exclamation, "Not Saved")
